@@ -344,6 +344,77 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 32px;color:var(--faint);fon
 .statusgrid button.on.s-xc{background:var(--amber-soft);border-color:var(--amber);color:#b86e00}
 .statusgrid button.on.s-sc{background:var(--red-soft);border-color:var(--red);color:var(--red)}
 
+/* ---------- Tra cứu theo tuyến ---------- */
+.catnav a.lk-nav{border-color:#d9d0fb;color:var(--brand);background:var(--brand-soft)}
+.catnav a.lk-nav .ico{color:var(--brand)}
+.catnav a.lk-nav.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.catnav a.lk-nav.on .ico{color:#fff}
+.lk-quick{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap;background:linear-gradient(90deg,#fff,var(--brand-soft))}
+.lk-quick .pg-ic{width:40px;height:40px;border-radius:12px;margin:0}
+.lk-quick .pg-ic .ico{width:20px;height:20px}
+.lk-quick>div{flex:1 1 240px}
+.lk-quick b{display:block;font-size:15px}
+.lk-quick small{color:var(--muted);font-size:12.5px}
+.lk-quick input{flex:1 1 220px;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:#fff;outline:none;font-size:14.5px}
+.lk-quick input:focus,.lk-search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.lk-hero{padding:18px 20px}
+.lk-search{display:flex;align-items:center;gap:10px;position:relative}
+.lk-search>.ico{position:absolute;left:16px;width:20px;height:20px;color:var(--brand)}
+.lk-search input{flex:1;min-width:0;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px 0 46px;font-size:16px;font-weight:500;outline:none;background:#fafbfd}
+.lk-search .btn{height:52px;padding:0 20px;font-size:14px;border-radius:14px}
+.lk-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:12.5px}
+.lk-chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font-weight:600;color:var(--ink2);font-size:12.5px}
+.lk-chips button:hover{border-color:var(--brand);color:var(--brand)}
+.lk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+.lk-tog{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--ink2)}
+.lk-tog input{display:none}
+.lk-tog span{width:38px;height:22px;border-radius:99px;background:#d6d9e4;position:relative;transition:.2s;flex:none}
+.lk-tog span::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.lk-tog input:checked+span{background:var(--brand)}
+.lk-tog input:checked+span::after{left:19px}
+.lk-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.lk-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.lk-side{position:sticky;top:80px}
+.lk-sec .hd h2{display:flex;align-items:center;gap:8px}
+.lk-sec .hd h2 .ico{color:var(--brand)}
+.lk-cat{margin-bottom:14px}
+.lk-cat:last-child{margin-bottom:0}
+.lk-ch{display:flex;align-items:center;gap:8px;padding:6px 0 8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lk-ch .pg-ic{margin-right:2px}
+.lk-ch b{font-size:14px}
+.lk-ch .muted{font-size:12.5px}
+.lk-cp{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:200px}
+.lk-cp em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
+.lk-item{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr) auto 20px;gap:12px;align-items:center;padding:11px 6px;border:0;border-bottom:1px solid var(--line2);background:none;text-align:left;cursor:pointer;border-radius:8px}
+.lk-item:hover{background:#fafaff}
+.lk-ck{width:22px;height:22px;border-radius:7px;border:2px solid #d6d9e4;display:grid;place-items:center;color:#fff}
+.lk-item.done .lk-ck{background:var(--green);border-color:var(--green)}
+.lk-ck .ico{width:14px;height:14px;stroke-width:2.6}
+.lk-main b{display:block;font-size:14px}
+.lk-main small{display:block;color:var(--brand);font-size:12px;font-weight:600}
+.lk-q{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.lk-q em{font-style:normal;color:var(--faint)}
+.lk-segs{display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:var(--ink2);margin-top:3px}
+.lk-st{display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.lk-pic{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--green);font-weight:600}
+.lk-pic .ico{width:14px;height:14px}
+.lk-nb{display:flex;flex-direction:column;gap:6px}
+.lk-nb button{display:grid;grid-template-columns:1fr auto;gap:0 10px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer}
+.lk-nb button:hover{border-color:var(--brand);background:var(--brand-soft)}
+.lk-nb b{font-size:13.5px}
+.lk-nb small{grid-column:1;color:var(--muted);font-size:11.5px}
+.lk-nb span{grid-row:1/3;grid-column:2;align-self:center;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+@media (max-width:1080px){.lk-grid{grid-template-columns:1fr}.lk-side{position:static}}
+@media (max-width:760px){
+  .lk-search input{height:48px;font-size:15px}
+  .lk-search .btn{height:48px;padding:0 14px}
+  .lk-quick input{flex-basis:100%}
+  .lk-item{grid-template-columns:24px minmax(0,1fr) 16px}
+  .lk-st{grid-column:2;justify-content:flex-start}
+  .lk-item .chev{grid-row:1;grid-column:3}
+  .lk-cp{min-width:0;width:100%;margin-left:0}
+}
+
 /* ---------- Tiến độ kiểm tra ---------- */
 .pgcard{display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:20px;align-items:center;padding:18px 22px;margin-top:16px}
 .pg-main{display:flex;align-items:center;gap:18px}
@@ -2397,7 +2468,7 @@ function routeBox(d, mp){
 }
 
 /* ---------- Trạng thái trang hạ tầng ---------- */
-const hs = { cat:"", q:"", f:{}, st:"", img:"", sort:"tt", dir:1, limit:100, sel:null, view:"kv", open:new Set(), kvSort:"n", mapMode:"auto", mapFor:null };
+const hs = { cat:"", q:"", f:{}, st:"", img:"", sort:"tt", dir:1, limit:100, sel:null, view:"kv", open:new Set(), kvSort:"n", mapMode:"auto", mapFor:null, lq:"", lkTodo:false, lkList:[] };
 
 function htCurrentItems(c){
   const q = norm(hs.q);
@@ -2411,7 +2482,7 @@ function htCurrentItems(c){
 
 function htNav(){
   const counts = c => c.id === "chieusang" ? `${c.items.length} tủ` : fmt(c.items.length);
-  $("#catnav").innerHTML = `<a href="#/ha-tang" class="${!hs.cat?"on":""}">${icon("grid")}Tổng quan</a>` +
+  $("#catnav").innerHTML = `<a href="#/ha-tang" class="${!hs.cat?"on":""}">${icon("grid")}Tổng quan</a><a href="#/ha-tang/tracuu" class="lk-nav ${hs.cat==="tracuu"?"on":""}">${icon("search")}Tra cứu theo tuyến</a>` +
     CATS.map(c => `<a href="#/ha-tang/${c.id}" class="${hs.cat===c.id?"on":""}">${icon(c.icon)}${esc(c.short||c.name)}<span class="c">${counts(c)}</span></a>`).join("");
   const on = $("#catnav a.on"); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});
 }
@@ -2454,6 +2525,13 @@ function htOverview(){
   const kpi = (lab, num, small, ic, t, foot, href) => `<a class="kpi" href="${href}" style="text-decoration:none;color:inherit;display:block"><div class="row"><span class="lab">${lab}</span><span class="badge ${t}">${icon(ic)}</span></div><div class="num">${num}<small>${small}</small></div><div class="foot"><span>${foot}</span></div></a>`;
   const bars = (rows, unit) => { const mx = Math.max(...rows.map(r=>r[1])); return `<div class="hbars">${rows.map(([l,v,c,d=0])=>`<div class="hbar"><div class="t"><span>${l}</span><b>${fmt(v,d)} ${unit}</b></div><div class="b"><i style="width:${v/mx*100}%;background:${c}"></i></div></div>`).join("")}</div>`; };
   $("#htView").innerHTML = `
+  <form class="card lk-quick" id="lkQuick" autocomplete="off">
+    <span class="pg-ic t-brand">${icon("pin")}</span>
+    <div><b>Đang ở hiện trường?</b><small>Nhập tên đường để xem hạ tầng trên tuyến và quanh đó cần kiểm tra</small></div>
+    <input id="lkQuickIn" list="lkNamesQ" placeholder="Ví dụ: Lê Huân" aria-label="Tên đường">
+    <datalist id="lkNamesQ">${LK_NAMES.slice(0,400).map(o=>`<option value="${esc(o.name)}">`).join("")}</datalist>
+    <button class="btn primary" type="submit">${icon("search")}Tra cứu</button>
+  </form>
   <section class="kpis">
     ${kpi("Đường giao thông", "155,841", "km", "road", "t-brand", "885 tuyến, gồm 733 tuyến đang quản lý", "#/ha-tang/duong")}
     ${kpi("Cầu", "22", "cầu", "bridge", "t-blue", "Tổng chiều dài 1.363,5 m", "#/ha-tang/cau")}
@@ -2572,7 +2650,7 @@ function htOpen(key, edit=false){
   const base = findItem(key); if (!base) return;
   const c = catById(key.split("-")[0]), d = htRec(base);
   hs.sel = key;
-  history.replaceState(null, "", `#/ha-tang/${c.id}/${key}`);
+  history.replaceState(null, "", hs.cat === "tracuu" ? `#/ha-tang/tracuu/${key}` : `#/ha-tang/${c.id}/${key}`);
   if (hs.mapFor !== key) { hs.mapMode = "auto"; hs.mapFor = key; }
   let q = c.mapQ(d), mp = null;
   if (c.route) { mp = roadMap(d, hs.mapMode); q = mp.q || ""; }
@@ -2618,10 +2696,10 @@ function htOpen(key, edit=false){
         <div class="uploader" id="hUploader">${icon("dl")}<span>Tải ảnh lên <small>· chọn hoặc kéo thả nhiều ảnh</small></span></div>
         ${ghOn()?"":`<div class="hint">Cần bật <b>chế độ quản trị</b> (nút góc trên bên phải) để tải ảnh lên.</div>`}
       </div>`;
-    const list = (c.route && hs.view === "kv" ? htCurrentItems(c).filter(x => x.g === d.g).sort(kvOrder) : htCurrentItems(c)).map(x=>x.k), i = list.indexOf(key);
+    const list = (hs.cat === "tracuu" && (hs.lkList||[]).includes(key) ? hs.lkList.map(k => ({k})) : (c.route && hs.view === "kv" ? htCurrentItems(c).filter(x => x.g === d.g).sort(kvOrder) : htCurrentItems(c))).map(x=>x.k), i = list.indexOf(key);
     $("#hBody").querySelectorAll("[data-mm]").forEach(b => b.onclick = () => { hs.mapMode = b.dataset.mm; htOpen(key); });
     $("#hBody").querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); htGoGroup(a.dataset.goto); });
-    $("#hFoot").innerHTML = `<button class="btn" id="hPrev" title="Trước">${icon("left")}</button><button class="btn" id="hNext" title="Sau">${icon("chev")}</button><span class="muted" style="font-size:12.5px;margin-left:4px">${i>=0?(i+1)+" / "+list.length+(c.route && hs.view==="kv"?" trong khu vực":""):""}</span><div class="sp"></div><button class="btn primary" id="hEdit">${icon("edit")}Cập nhật</button>`;
+    $("#hFoot").innerHTML = `<button class="btn" id="hPrev" title="Trước">${icon("left")}</button><button class="btn" id="hNext" title="Sau">${icon("chev")}</button><span class="muted" style="font-size:12.5px;margin-left:4px">${i>=0?(i+1)+" / "+list.length+(hs.cat==="tracuu"?" trong kết quả tra cứu":c.route && hs.view==="kv"?" trong khu vực":""):""}</span><div class="sp"></div><button class="btn primary" id="hEdit">${icon("edit")}Cập nhật</button>`;
     $("#hPrev").disabled = i <= 0; $("#hNext").disabled = i < 0 || i >= list.length-1;
     $("#hPrev").onclick = () => i > 0 && htOpen(list[i-1]);
     $("#hNext").onclick = () => i < list.length-1 && htOpen(list[i+1]);
@@ -2719,13 +2797,186 @@ $("#htPush").onclick = async () => { try { toast("Đang đưa lên GitHub…", f
 $("#htExport").onclick = () => { const blob = new Blob([JSON.stringify({...htRemote, ...htLocal}, null, 1)], {type:"application/json"}); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = HT_FILE; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000); };
 $("#htDiscard").onclick = () => { if (confirm("Bỏ tất cả thay đổi hạ tầng chưa đưa lên GitHub?")) { htLocal = {}; htSaveLocal(); htRefresh(hs.sel); } };
 
+/* =====================================================================
+   TRA CỨU THEO TUYẾN – nhập tên đường đang đứng, xem hạ tầng trên tuyến,
+   các hạng mục nối vào tuyến và các tuyến giao cắt để đi kiểm tra tiếp.
+   "Gần" được xác định theo điểm đầu / điểm cuối ghi trong phụ lục.
+   ===================================================================== */
+const LK_RECENT = "nvh-phuxuan-tracuu-recent";
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const LK_STOP = /^(nhà|cuối|cụt|tổ\b|bờ|không\s*tên|cống|sông|hồ\b|trường|tuyến\s*số|đường\s*\d|ông\b|bà\b|chùa|ql|quốc lộ|\d+[a-z]?\/|\d+\s+(kiệt|nhà))/i;
+const lkClean = s => String(s||"").replace(/^(Đ\.|Đường|đường|Chỉnh trang)\s*/i,"").replace(/\s*\(.*?\)\s*/g," ").replace(/\s+/g," ").trim();
+const lkNorm = s => norm(s).replace(/\s+/g," ").trim();
+
+/* Danh sách tên đường cho ô gợi ý */
+const LK_NAMES = (() => {
+  const m = new Map();
+  const add = (s, w=1) => { s = lkClean(s); if (!s || s.length < 3 || /^(kiệt|hẻm|ngõ|k\.|tủ|đoạn)/i.test(s) || LK_STOP.test(s)) return; const k = lkNorm(s); const o = m.get(k) || {name:s, w:0}; o.w += w; m.set(k, o); };
+  HT.khuVuc.forEach(g => add(g.name, g.n * 3));
+  HT.thoatnuoc.forEach(d => d.doan.forEach(x => add(x.ten)));
+  HT.chieusang.forEach(d => d.tuyen.forEach(t => add(t.ten.split(/[,(–-]/)[0])));
+  return [...m.values()].sort((a,b) => b.w - a.w);
+})();
+/* Gõ không dấu / sai hoa thường → tên đường chuẩn nếu có trong danh sách */
+const lkCanon = v => { v = lkClean(v); const k = lkNorm(v); const o = LK_NAMES.find(o => lkNorm(o.name) === k); return o ? o.name : v; };
+
+/* Một hạng mục khớp tuyến như thế nào: "on" = nằm trên tuyến, "near" = nối vào / giao với tuyến */
+function lkMatch(c, d, rx){
+  const t = s => rx.test(lkNorm(s));
+  switch (c.id) {
+    case "duong": {
+      if (t(d.chinh) || t(d.ten)) return {lv:"on", why: d.vaiTro === "Kiệt / hẻm" ? `Kiệt trên ${d.chinh}` : "Chính tuyến"};
+      const a = t(d.dau), b = t(d.cuoi);
+      if (a || b) return {lv:"near", why: a && b ? "Đầu và cuối nối vào tuyến" : a ? "Điểm đầu A nằm trên tuyến" : "Điểm cuối B nằm trên tuyến"};
+      return null; }
+    case "thoatnuoc": {
+      const on = d.doan.filter(x => t(x.ten)), near = d.doan.filter(x => !t(x.ten) && (t(x.tu) || t(x.den)));
+      if (on.length) return {lv:"on", why:`${on.length} đoạn trên tuyến`, segs:on};
+      if (near.length) return {lv:"near", why:`${near.length} đoạn nối vào tuyến`, segs:near};
+      return null; }
+    case "chieusang": {
+      const on = d.tuyen.filter(x => t(x.ten));
+      return on.length ? {lv:"on", why:`${on.length} tuyến chiếu sáng · ${fmt(sum(on, x=>x.bong))} bóng trên tuyến`, segs:on} : (t(d.ghiChuGoc) ? {lv:"near", why:"Ghi chú phụ lục nhắc tuyến"} : null); }
+    case "cau": return t(d.duong) || t(d.ten) ? {lv:"on", why:`Trên ${d.duong}`} : null;
+    case "den": return t(d.ten) ? {lv:"on", why:"Nút giao trên tuyến"} : null;
+    default: return t(d.ten) || t(d.moTa||"") ? {lv:"on", why:"Tên có nhắc tuyến"} : null;
+  }
+}
+function lkSearch(q){
+  const qn = lkNorm(lkClean(q)); if (qn.length < 2) return null;
+  const rx = new RegExp(`(^|[^a-z0-9])${escRe(qn)}($|[^a-z0-9])`);
+  const hits = [];
+  CATS.forEach(c => c.items.forEach(base => { const m = lkMatch(c, base, rx); if (m) hits.push({c, d:htRec(base), ...m}); }));
+  /* tuyến giao cắt: lấy từ điểm đầu/cuối của các tuyến trên tuyến, và tên tuyến của các hạng mục nối vào */
+  const nb = new Map();
+  const addNb = (s, via) => { s = lkClean(s); const k = lkNorm(s); if (!s || k === qn || LK_STOP.test(s) || /^(kiệt|hẻm|ngõ|k\.)/i.test(s) || k.length < 3) return; const o = nb.get(k) || {name:s, via:new Set()}; o.via.add(via); nb.set(k, o); };
+  hits.forEach(h => {
+    if (h.c.id === "duong") { if (h.lv === "on" && h.d.vaiTro !== "Kiệt / hẻm") { addNb(h.d.dau, "điểm đầu"); addNb(h.d.cuoi, "điểm cuối"); } if (h.lv === "near") addNb(h.d.chinh, "giao cắt"); }
+    if (h.c.id === "thoatnuoc") (h.segs||[]).forEach(x => { if (h.lv === "on") { addNb(x.tu, "thoát nước"); addNb(x.den, "thoát nước"); } else addNb(x.ten, "thoát nước"); });
+    if (h.c.id === "den") h.d.ten.replace(/^Cụm THGT /,"").split(/\s*-\s*/).forEach(s => addNb(s, "nút giao"));
+  });
+  const neighbors = [...nb.values()].map(o => { const r = lkCount(o.name); return {...o, n:r}; }).filter(o => o.n > 0).sort((a,b) => b.n - a.n);
+  return { q:lkClean(q), qn, hits, neighbors };
+}
+const lkCountCache = new Map();
+function lkCount(name){
+  const k = lkNorm(name); if (lkCountCache.has(k)) return lkCountCache.get(k);
+  const rx = new RegExp(`(^|[^a-z0-9])${escRe(k)}($|[^a-z0-9])`); let n = 0;
+  CATS.forEach(c => c.items.forEach(d => { const m = lkMatch(c, d, rx); if (m && m.lv === "on") n++; }));
+  lkCountCache.set(k, n); return n;
+}
+
+/* Chi tiết ngắn cho một hạng mục trong kết quả */
+function lkDetail(h){
+  const d = h.d;
+  switch (h.c.id) {
+    case "duong": return `${abLine(d)}<span class="lk-q">${fmt(d.dai,3)} km</span>`;
+    case "thoatnuoc": return `<div class="lk-segs">${(h.segs||[]).slice(0,4).map(x=>`<span>${esc(x.ten)}${x.tu||x.den?`: ${esc(x.tu)} → ${esc(x.den)}`:""}</span>`).join("")}</div><span class="lk-q">${[d.congNho+d.congLon?`cống ${fmt(d.congNho+d.congLon,0)} m`:"", d.muongDat+d.muongNho+d.muongLon?`mương ${fmt(d.muongDat+d.muongNho+d.muongLon,0)} m`:"", d.hoGa?`${fmt(d.hoGa)} hố ga`:"", d.viaHe?`vỉa hè ${fmt(d.viaHe,0)} m²`:"", d.ke?`kè ${fmt(d.ke,0)} m`:""].filter(Boolean).join(" · ")} <em>(cả tuyến)</em></span>`;
+    case "chieusang": return `<div class="lk-segs">${(h.segs||[]).slice(0,4).map(x=>`<span>${esc(x.ten)} · ${fmt(x.bong)} bóng</span>`).join("")}${(h.segs||[]).length>4?`<span>+${h.segs.length-4} tuyến</span>`:""}</div><span class="lk-q">Tủ có tổng ${fmt(d.bong)} bóng</span>`;
+    default: return `<span class="lk-q">${esc(h.c.sub(d))}</span>`;
+  }
+}
+
+function lkRows(list){
+  const byCat = CATS.map(c => ({c, its:list.filter(h => h.c === c)})).filter(g => g.its.length);
+  return byCat.map(({c, its}) => {
+    const done = its.filter(h => checked(h.d)).length;
+    its.sort((a,b) => (checked(a.d) - checked(b.d)) || (c.id === "duong" ? kvOrder(a.d, b.d) : a.d.tt - b.d.tt));
+    return `<div class="lk-cat">
+      <div class="lk-ch"><span class="pg-ic ${c.t}">${icon(c.icon)}</span><b>${esc(c.name)}</b><span class="muted">${fmt(its.length)} hạng mục</span>
+        <span class="lk-cp">${progBar(pctf(done, its.length))}<em>Đã kiểm tra ${done}/${its.length}</em></span></div>
+      ${its.map(h => `<button class="lk-item ${checked(h.d)?"done":""}" data-k="${h.d.k}" type="button">
+        <span class="lk-ck">${checked(h.d) ? icon("check") : ""}</span>
+        <span class="lk-main"><b>${esc(h.c.title(h.d))}</b><small>${esc(h.why)}</small>${lkDetail(h)}</span>
+        <span class="lk-st">${h.d.tinhTrang?`<span class="tag ${stTag(h.d.tinhTrang)}">${esc(h.d.tinhTrang)}</span>`:`<span class="tag plain g-slate">Chưa kiểm tra</span>`}${hasPic(h.d)?`<span class="lk-pic">${icon("img")}${h.d.anh.length}</span>`:""}</span>
+        <span class="chev">${icon("chev")}</span>
+      </button>`).join("")}
+    </div>`;
+  }).join("");
+}
+
+function htLookup(){
+  $("#htTitle").textContent = "Tra cứu theo tuyến";
+  $("#htSub").textContent = "Nhập tên đường bạn đang đứng để xem hạ tầng trên tuyến, các hạng mục nối vào và các tuyến giao cắt cần kiểm tra";
+  let recent = []; try { recent = JSON.parse(localStorage.getItem(LK_RECENT) || "[]"); } catch(e) {}
+  const R = hs.lq ? lkSearch(hs.lq) : null;
+  const list = R ? R.hits.filter(h => !hs.lkTodo || !checked(h.d)) : [];
+  const on = list.filter(h => h.lv === "on"), near = list.filter(h => h.lv === "near");
+  hs.lkList = [...on, ...near].map(h => h.d.k);
+  const all = R ? R.hits : [], allDone = all.filter(h => checked(h.d));
+  const S = (arr, cid, f) => sum(arr.filter(h => h.c.id === cid), h => f(h.d));
+  const ms = R ? [
+    ["Đường, kiệt", "km", h => h.c.id==="duong" ? h.d.dai : 0, 3],
+    ["Cống", "m", h => h.c.id==="thoatnuoc" ? h.d.congNho+h.d.congLon : 0, 0],
+    ["Mương", "m", h => h.c.id==="thoatnuoc" ? h.d.muongDat+h.d.muongNho+h.d.muongLon : 0, 0],
+    ["Hố ga", "hố", h => h.c.id==="thoatnuoc" ? h.d.hoGa : 0, 0],
+    ["Vỉa hè", "m²", h => h.c.id==="thoatnuoc" ? h.d.viaHe : 0, 0],
+    ["Bóng đèn trên tuyến", "bóng", h => h.c.id==="chieusang" ? sum(h.segs||[], x=>x.bong) : 0, 0],
+  ].map(([lab,unit,f,dg]) => ({lab, unit, dg, tot:sum(all,f), done:sum(allDone,f)})).filter(m => m.tot > 0) : [];
+  const p = R ? pctf(allDone.length, all.length) : 0;
+
+  $("#htView").innerHTML = `
+  <section class="card lk-hero">
+    <form class="lk-search" id="lkForm" autocomplete="off">
+      <svg class="ico"><use href="#i-pin"/></svg>
+      <input id="lkq" list="lkNames" placeholder="Bạn đang ở tuyến nào? Ví dụ: Lê Huân" value="${esc(hs.lq||"")}" aria-label="Tên đường">
+      <button class="btn primary" type="submit">${icon("search")}Tra cứu</button>
+    </form>
+    <datalist id="lkNames">${LK_NAMES.slice(0, 400).map(o => `<option value="${esc(o.name)}">`).join("")}</datalist>
+    <div class="lk-chips">${recent.length ? `<span class="muted">Gần đây:</span>${recent.map(r => `<button type="button" data-lq="${esc(r)}">${esc(r)}</button>`).join("")}` : `<span class="muted">Gợi ý:</span>${LK_NAMES.slice(0, 10).map(o => `<button type="button" data-lq="${esc(o.name)}">${esc(o.name)}</button>`).join("")}`}</div>
+  </section>
+  ${!R ? `<div class="placeholder" style="margin-top:16px;padding:40px">${icon("search")}Nhập tên đường hoặc chọn một gợi ý để bắt đầu. Tìm được cả khi gõ không dấu, ví dụ “le huan”.</div>` :
+   !all.length ? `<div class="placeholder" style="margin-top:16px;padding:40px">${icon("search")}Không tìm thấy hạng mục hạ tầng nào gắn với “${esc(R.q)}”. Thử gõ tên đường đầy đủ, ví dụ “Đinh Tiên Hoàng”.</div>` : `
+  <section class="card pgcard">
+    <div class="pg-main">
+      <div class="pg-ring" style="--p:${p}"><div><b>${pctTxt(p)}</b><span>đã kiểm tra</span></div></div>
+      <div class="pg-sum">
+        <h3>Quanh tuyến ${esc(R.q)}</h3>
+        <p><b>${fmt(allDone.length)}</b> / ${fmt(all.length)} hạng mục đã kiểm tra</p>
+        <small>${fmt(all.filter(h=>h.lv==="on").length)} trên tuyến · ${fmt(all.filter(h=>h.lv==="near").length)} nối vào tuyến · ${fmt(R.neighbors.length)} tuyến giao cắt</small>
+        <small>Còn <b style="color:var(--red)">${fmt(all.length - allDone.length)}</b> hạng mục chưa kiểm tra</small>
+      </div>
+    </div>
+    <div class="pg-list">${ms.map(m => { const pp = pctf(m.done, m.tot); return `<div class="pg-row"><div class="t"><span>${esc(m.lab)}</span><b>${pctTxt(pp)}</b></div>${progBar(pp)}<small><b>${fmt(m.done,m.dg)}</b> / ${fmt(m.tot,m.dg)} ${esc(m.unit)}</small></div>`; }).join("")}</div>
+  </section>
+
+  <div class="lk-bar">
+    <label class="lk-tog"><input type="checkbox" id="lkTodo" ${hs.lkTodo?"checked":""}><span></span>Chỉ hiện hạng mục chưa kiểm tra</label>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(R.q + ", Huế")}" target="_blank" rel="noopener">${icon("ext")}Xem tuyến trên Google Maps</a>
+  </div>
+
+  <div class="lk-grid">
+    <div class="lk-col">
+      <section class="card lk-sec"><div class="hd"><h2>${icon("road")}Trên tuyến ${esc(R.q)}</h2><span>${fmt(on.length)} hạng mục</span></div>
+        <div class="bd">${on.length ? lkRows(on) : `<div class="placeholder">${hs.lkTodo ? "Đã kiểm tra hết các hạng mục trên tuyến." : "Không có hạng mục nào nằm trực tiếp trên tuyến."}</div>`}</div></section>
+      <section class="card lk-sec"><div class="hd"><h2>${icon("link")}Nối vào / giao với ${esc(R.q)}</h2><span>${fmt(near.length)} hạng mục</span></div>
+        <div class="bd">${near.length ? lkRows(near) : `<div class="placeholder">${hs.lkTodo ? "Đã kiểm tra hết." : "Không có hạng mục nào ghi điểm đầu/cuối tại tuyến này."}</div>`}</div></section>
+    </div>
+    <aside class="lk-side">
+      <section class="card lk-sec"><div class="hd"><h2>${icon("target")}Tuyến giao cắt – đi tiếp</h2></div>
+        <div class="bd">${R.neighbors.length ? `<div class="lk-nb">${R.neighbors.map(o => `<button type="button" data-lq="${esc(o.name)}"><b>${esc(o.name)}</b><small>${[...o.via].join(", ")}</small><span>${fmt(o.n)}</span></button>`).join("")}</div>` : `<div class="placeholder">Không xác định được tuyến giao cắt từ phụ lục.</div>`}
+        <div class="hint">Lấy từ điểm đầu / điểm cuối ghi trong phụ lục. Số bên phải là số hạng mục trên tuyến đó.</div></div></section>
+    </aside>
+  </div>`}`;
+
+  const go = v => { v = lkCanon(v); if (!v) return; hs.lq = v; hs.lkTodo = false;
+    recent = [v, ...recent.filter(r => lkNorm(r) !== lkNorm(v))].slice(0, 8); try { localStorage.setItem(LK_RECENT, JSON.stringify(recent)); } catch(e) {}
+    htLookup(); window.scrollTo({top:0, behavior:"smooth"}); };
+  $("#lkForm").onsubmit = e => { e.preventDefault(); go($("#lkq").value); };
+  $("#lkq").onchange = e => { if (LK_NAMES.some(o => o.name === e.target.value)) go(e.target.value); };
+  $("#htView").querySelectorAll("[data-lq]").forEach(b => b.onclick = () => go(b.dataset.lq));
+  $("#htView").querySelectorAll(".lk-item[data-k]").forEach(b => b.onclick = () => htOpen(b.dataset.k));
+  const td = $("#lkTodo"); if (td) td.onchange = e => { hs.lkTodo = e.target.checked; htLookup(); };
+  if (!R) setTimeout(() => $("#lkq").focus(), 50);
+}
+
 /* ---------- Điều hướng ---------- */
 function htRoute(keepScroll){
   const m = location.hash.match(/^#\/ha-tang(?:\/([a-z]+))?(?:\/([a-z]+-\d+))?/);
-  const cat = m && m[1] && catById(m[1]) ? m[1] : "";
+  const cat = m && m[1] && (catById(m[1]) || m[1] === "tracuu") ? m[1] : "";
   if (cat !== hs.cat) { hs.cat = cat; hs.q = ""; hs.f = {}; hs.st = ""; hs.img = ""; hs.sort = "tt"; hs.dir = 1; hs.limit = 100; if (!keepScroll) window.scrollTo(0,0); }
   htNav();
-  cat ? htCategory(catById(cat)) : htOverview();
+  cat === "tracuu" ? htLookup() : cat ? htCategory(catById(cat)) : htOverview();
   htRenderBanner();
   return m && m[2];
 }
@@ -2743,6 +2994,9 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 $("#htView").addEventListener("click", e => { const tr = e.target.closest("tr[data-go]"); if (tr) location.hash = "#/ha-tang/" + tr.dataset.go; });
+$("#htView").addEventListener("submit", e => { if (e.target.id !== "lkQuick") return; e.preventDefault(); const v = $("#lkQuickIn").value.trim(); if (!v) return; hs.lq = lkCanon(v); hs.lkTodo = false;
+  try { const r = JSON.parse(localStorage.getItem(LK_RECENT) || "[]"); localStorage.setItem(LK_RECENT, JSON.stringify([hs.lq, ...r.filter(x => lkNorm(x) !== lkNorm(hs.lq))].slice(0,8))); } catch(err) {}
+  location.hash = "#/ha-tang/tracuu"; });
 $("#scrim").onclick = () => { if (hs.sel) htClose(); else if (state.sel) closeDetail(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && hs.sel && !$("#lightbox").classList.contains("on")) htClose(); }, true);
 const _nvhLoadRemote = loadRemote;
