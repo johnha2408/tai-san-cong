@@ -415,6 +415,35 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 32px;color:var(--faint);fon
   .lk-cp{min-width:0;width:100%;margin-left:0}
 }
 
+/* đề xuất 5 tuyến */
+.lk-sugc{margin-top:16px;border-color:#d9d0fb;box-shadow:0 0 0 3px var(--brand-soft),var(--shadow)}
+.lk-sugc .hd h2{display:flex;align-items:center;gap:8px}
+.lk-sugc .hd h2 .ico{color:var(--brand)}
+.lk-sug{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lk-sc{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 14px 12px;cursor:pointer;transition:.15s;min-width:0}
+.lk-sc:hover{border-color:var(--brand);box-shadow:0 8px 20px rgba(91,63,209,.12);transform:translateY(-2px)}
+.lk-sc .rk{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+.lk-sc .lvl{align-self:flex-start;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.lk-sc .lv1{background:var(--green-soft);color:var(--green)}.lk-sc .lv2{background:var(--blue-soft);color:var(--blue)}.lk-sc .lv3{background:var(--amber-soft);color:#b86e00}
+.lk-sc .nm{font-size:16px;font-weight:800;letter-spacing:-.01em;padding-right:26px;line-height:1.25}
+.lk-sc .todo{font-size:12.5px;color:var(--ink2)}
+.lk-sc .todo b{font-size:20px;color:var(--red);font-weight:800}
+.lk-sc .todo em{font-style:normal;color:var(--faint)}
+.lk-sc .cats{display:flex;flex-wrap:wrap;gap:4px}
+.lk-sc .cats i{font-style:normal;font-size:11px;background:var(--slate-soft);color:var(--ink2);padding:2px 7px;border-radius:6px}
+.lk-sc .via{font-size:11.5px;color:var(--muted)}
+.lk-sugf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;font-size:12.5px}
+.lk-sugf .sp{flex:1}
+.lk-sugf .okc{display:inline-flex;align-items:center;gap:4px;background:var(--green-soft);color:var(--green);font-weight:600;padding:3px 9px;border-radius:99px}
+.lk-sugf .okc .ico{width:13px;height:13px}
+.lk-near>summary{cursor:pointer;list-style:none;padding-bottom:16px}
+.lk-near>summary::-webkit-details-marker{display:none}
+.lk-near>summary span{display:inline-flex;align-items:center;gap:4px}
+.lk-near>summary span .ico{width:15px;height:15px;transition:.2s}
+.lk-near[open]>summary span .ico{transform:rotate(90deg)}
+@media (max-width:1200px){.lk-sug{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.lk-sug{grid-template-columns:1fr}.lk-sc{display:grid;grid-template-columns:1fr auto;gap:4px 10px}.lk-sc>*{grid-column:1}.lk-sc .rk{position:static;grid-column:2;grid-row:1/3}}
+
 /* ---------- Tiến độ kiểm tra ---------- */
 .pgcard{display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:20px;align-items:center;padding:18px 22px;margin-top:16px}
 .pg-main{display:flex;align-items:center;gap:18px}
@@ -2804,7 +2833,7 @@ $("#htDiscard").onclick = () => { if (confirm("Bỏ tất cả thay đổi hạ 
    ===================================================================== */
 const LK_RECENT = "nvh-phuxuan-tracuu-recent";
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const LK_STOP = /^(nhà|cuối|cụt|tổ\b|bờ|không\s*tên|cống|sông|hồ\b|trường|tuyến\s*số|đường\s*\d|ông\b|bà\b|chùa|ql|quốc lộ|\d+[a-z]?\/|\d+\s+(kiệt|nhà))/i;
+const LK_STOP = /^(nhà|cuối|cụt|tổ(?=\s|$)|bờ|không\s*tên|cống|sông|hồ(?=\s|$)|trường|tuyến\s*số|đường\s*\d|ông(?=\s|$)|bà(?=\s|$)|chùa|ql|quốc lộ|\d+[a-z]?\/|\d+\s+(kiệt|nhà))/i;
 const lkClean = s => String(s||"").replace(/^(Đ\.|Đường|đường|Chỉnh trang)\s*/i,"").replace(/\s*\(.*?\)\s*/g," ").replace(/\s+/g," ").trim();
 const lkNorm = s => norm(s).replace(/\s+/g," ").trim();
 
@@ -2895,10 +2924,87 @@ function lkRows(list){
   }).join("");
 }
 
+/* ---------- Mạng lưới tuyến: tuyến nào nối với tuyến nào (theo điểm đầu/cuối trong phụ lục) ---------- */
+const ST_ALIAS = {"23 thang 8":"23-8", "duong 23-8":"23-8"};
+function streetName(raw){
+  let s = String(raw||"").trim(); if (!s) return "";
+  const m = s.match(/^(kiệt|hẻm|ngõ|k\.)\s*(?:\d+[a-z]?(?:[\/\-+]\d+[a-z]?)*)?\s*(.*)$/i);
+  if (m) s = m[2];
+  if (ST_ALIAS[lkNorm(lkClean(s))]) return ST_ALIAS[lkNorm(lkClean(s))];
+  s = s.replace(/^(SN|số)\s*[\d\/]+[a-z]?\s+/i, "").replace(/^\d+[a-z]?\s+(?=\D)/i, "");
+  s = lkClean(s.split(/[,;]/)[0]);
+  if (!s || s.length < 3 || LK_STOP.test(s) || /^(kiệt|hẻm|ngõ|k\.)/i.test(s)) return "";
+  const a = ST_ALIAS[lkNorm(s)]; return a || s;
+}
+let ST = null;
+function buildST(){
+  const nodes = new Map(), adj = new Map();
+  const node = raw => { const n = streetName(raw); if (!n) return null; const k = lkNorm(n); if (!nodes.has(k)) nodes.set(k, {k, name:n, items:new Set()}); return k; };
+  const own = (raw, key) => { const k = node(raw); if (k) nodes.get(k).items.add(key); return k; };
+  const link = (a, b) => { if (!a || !b || a === b) return; [[a,b],[b,a]].forEach(([x,y]) => { if (!adj.has(x)) adj.set(x, new Set()); adj.get(x).add(y); }); };
+  HT.duong.forEach(d => {
+    const zone = (kvByKey[d.g]||{}).type === "zone";
+    let k = zone ? (own(d.ten, d.k) || own(d.chinh, d.k)) : own(d.chinh, d.k);
+    if (d.vaiTro === "Kiệt / hẻm") link(k, node(d.cuoi)); else { link(k, node(d.dau)); link(k, node(d.cuoi)); }
+  });
+  HT.thoatnuoc.forEach(d => d.doan.forEach(x => { const k = own(x.ten, d.k); link(k, node(x.tu)); link(k, node(x.den)); }));
+  HT.chieusang.forEach(d => d.tuyen.forEach(t => own(t.ten, d.k)));
+  HT.cau.forEach(d => own(d.duong, d.k));
+  HT.den.forEach(d => { const ks = d.ten.replace(/^Cụm THGT /,"").split(/\s*-\s*/).map(x => own(x.replace(/^Ng\./,"Nguyễn ").replace(/^P\.Hưng$/,"Phùng Hưng"), d.k)); link(ks[0], ks[1]); });
+  return ST = {nodes, adj};
+}
+function stStats(k){
+  const n = ST.nodes.get(k); if (!n) return null;
+  const its = [...n.items].map(key => htRec(findItem(key))).filter(Boolean);
+  const todo = its.filter(d => !checked(d));
+  const byCat = {}; todo.forEach(d => { const c = d.k.split("-")[0]; byCat[c] = (byCat[c]||0) + 1; });
+  return {k, name:n.name, tot:its.length, todo:todo.length, done:its.length - todo.length, byCat, km:sum(its.filter(d => d.k.startsWith("duong-")), d => d.dai)};
+}
+/* Tìm theo vòng: tuyến giao trực tiếp trước, hết thì mở rộng ra xa hơn; lấy 5 tuyến còn hạng mục chưa kiểm tra */
+function lkSuggest(startK, skip=0, N=5){
+  if (!ST) buildST();
+  if (!ST.nodes.has(startK) && !ST.adj.has(startK)) return null;
+  const lv = new Map([[startK, 0]]), par = new Map(), q = [startK];
+  while (q.length) { const x = q.shift(); if (lv.get(x) >= 8) continue; (ST.adj.get(x) || []).forEach(y => { if (!lv.has(y)) { lv.set(y, lv.get(x) + 1); par.set(y, x); q.push(y); } }); }
+  const cands = [...lv.keys()].filter(k => k !== startK).map(k => ({...stStats(k), lv:lv.get(k), via:par.get(k)})).filter(c => c.tot);
+  cands.sort((a,b) => a.lv - b.lv || b.todo - a.todo || a.name.localeCompare(b.name, "vi"));
+  const need = cands.filter(c => c.todo > 0), doneNear = cands.filter(c => c.todo === 0 && c.lv <= 2);
+  return {list:need.slice(skip, skip + N), total:need.length, more:need.length > skip + N, doneNear, reach:cands.length};
+}
+const LV_TXT = l => l === 1 ? "Giao trực tiếp" : `Cách ${l - 1} tuyến`;
+const CAT_SHORT = {duong:"đường/kiệt", thoatnuoc:"thoát nước", chieusang:"chiếu sáng", cau:"cầu", den:"đèn TH"};
+function lkSugBlock(R){
+  const startK = lkNorm(R.q); const S = lkSuggest(startK, hs.lkSkip||0);
+  if (!S) return "";
+  const nm = k => (ST.nodes.get(k)||{}).name || k;
+  return `<section class="card lk-sugc">
+    <div class="hd"><h2>${icon("target")}Đề xuất kiểm tra tiếp – ${S.list.length ? `${S.list.length} tuyến gần nhất còn hạng mục chưa kiểm tra` : "đã hết"}</h2>
+      <span>${S.total ? `${fmt(S.total)} tuyến trong vùng còn việc` : ""}</span></div>
+    <div class="bd">
+      ${S.list.length ? `<div class="lk-sug">${S.list.map((c, i) => `<button type="button" class="lk-sc" data-lq="${esc(c.name)}">
+        <span class="rk">${(hs.lkSkip||0) + i + 1}</span>
+        <span class="lvl lv${Math.min(c.lv,3)}">${LV_TXT(c.lv)}</span>
+        <b class="nm">${esc(c.name)}</b>
+        <span class="todo"><b>${fmt(c.todo)}</b> chưa kiểm tra <em>/ ${fmt(c.tot)}</em></span>
+        ${progBar(pctf(c.done, c.tot), "var(--green)")}
+        <span class="cats">${Object.entries(c.byCat).map(([k,v]) => `<i>${v} ${CAT_SHORT[k]||k}</i>`).join("")}</span>
+        <span class="via">${c.lv === 1 ? `Giao với ${esc(R.q)}` : `Đi qua ${esc(nm(c.via))}`}${c.km ? ` · ${fmt(c.km,2)} km đường` : ""}</span>
+      </button>`).join("")}</div>` : `<div class="placeholder">${icon("check")}Các tuyến quanh đây đã được kiểm tra hết. Thử tra cứu một khu vực khác.</div>`}
+      <div class="lk-sugf">
+        ${S.doneNear.length ? `<span class="muted">Đã kiểm tra xong gần đây:</span>${S.doneNear.slice(0,8).map(c => `<span class="okc">${icon("check")}${esc(c.name)}</span>`).join("")}` : `<span class="muted">Tuyến đã kiểm tra hết các hạng mục sẽ tự rời khỏi danh sách và được thay bằng tuyến xa hơn.</span>`}
+        <span class="sp"></span>
+        ${(hs.lkSkip||0) > 0 ? `<button type="button" class="btn ghost" id="lkPrev5">‹ 5 tuyến trước</button>` : ""}
+        ${S.more ? `<button type="button" class="btn" id="lkNext5">5 tuyến tiếp theo ›</button>` : ""}
+      </div>
+    </div>
+  </section>`;
+}
+
 function htLookup(){
   $("#htTitle").textContent = "Tra cứu theo tuyến";
   $("#htSub").textContent = "Nhập tên đường bạn đang đứng để xem hạ tầng trên tuyến, các hạng mục nối vào và các tuyến giao cắt cần kiểm tra";
   let recent = []; try { recent = JSON.parse(localStorage.getItem(LK_RECENT) || "[]"); } catch(e) {}
+  if (!hs.lq && recent[0]) hs.lq = recent[0];          /* mở lại trang: tiếp tục tuyến tra cứu gần nhất */
   const R = hs.lq ? lkSearch(hs.lq) : null;
   const list = R ? R.hits.filter(h => !hs.lkTodo || !checked(h.d)) : [];
   const on = list.filter(h => h.lv === "on"), near = list.filter(h => h.lv === "near");
@@ -2927,11 +3033,12 @@ function htLookup(){
   </section>
   ${!R ? `<div class="placeholder" style="margin-top:16px;padding:40px">${icon("search")}Nhập tên đường hoặc chọn một gợi ý để bắt đầu. Tìm được cả khi gõ không dấu, ví dụ “le huan”.</div>` :
    !all.length ? `<div class="placeholder" style="margin-top:16px;padding:40px">${icon("search")}Không tìm thấy hạng mục hạ tầng nào gắn với “${esc(R.q)}”. Thử gõ tên đường đầy đủ, ví dụ “Đinh Tiên Hoàng”.</div>` : `
+  ${lkSugBlock(R)}
   <section class="card pgcard">
     <div class="pg-main">
       <div class="pg-ring" style="--p:${p}"><div><b>${pctTxt(p)}</b><span>đã kiểm tra</span></div></div>
       <div class="pg-sum">
-        <h3>Quanh tuyến ${esc(R.q)}</h3>
+        <h3>Tuyến ${esc(R.q)} và các hạng mục nối vào</h3>
         <p><b>${fmt(allDone.length)}</b> / ${fmt(all.length)} hạng mục đã kiểm tra</p>
         <small>${fmt(all.filter(h=>h.lv==="on").length)} trên tuyến · ${fmt(all.filter(h=>h.lv==="near").length)} nối vào tuyến · ${fmt(R.neighbors.length)} tuyến giao cắt</small>
         <small>Còn <b style="color:var(--red)">${fmt(all.length - allDone.length)}</b> hạng mục chưa kiểm tra</small>
@@ -2945,21 +3052,14 @@ function htLookup(){
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(R.q + ", Huế")}" target="_blank" rel="noopener">${icon("ext")}Xem tuyến trên Google Maps</a>
   </div>
 
-  <div class="lk-grid">
-    <div class="lk-col">
+  <div class="lk-col">
       <section class="card lk-sec"><div class="hd"><h2>${icon("road")}Trên tuyến ${esc(R.q)}</h2><span>${fmt(on.length)} hạng mục</span></div>
         <div class="bd">${on.length ? lkRows(on) : `<div class="placeholder">${hs.lkTodo ? "Đã kiểm tra hết các hạng mục trên tuyến." : "Không có hạng mục nào nằm trực tiếp trên tuyến."}</div>`}</div></section>
-      <section class="card lk-sec"><div class="hd"><h2>${icon("link")}Nối vào / giao với ${esc(R.q)}</h2><span>${fmt(near.length)} hạng mục</span></div>
-        <div class="bd">${near.length ? lkRows(near) : `<div class="placeholder">${hs.lkTodo ? "Đã kiểm tra hết." : "Không có hạng mục nào ghi điểm đầu/cuối tại tuyến này."}</div>`}</div></section>
-    </div>
-    <aside class="lk-side">
-      <section class="card lk-sec"><div class="hd"><h2>${icon("target")}Tuyến giao cắt – đi tiếp</h2></div>
-        <div class="bd">${R.neighbors.length ? `<div class="lk-nb">${R.neighbors.map(o => `<button type="button" data-lq="${esc(o.name)}"><b>${esc(o.name)}</b><small>${[...o.via].join(", ")}</small><span>${fmt(o.n)}</span></button>`).join("")}</div>` : `<div class="placeholder">Không xác định được tuyến giao cắt từ phụ lục.</div>`}
-        <div class="hint">Lấy từ điểm đầu / điểm cuối ghi trong phụ lục. Số bên phải là số hạng mục trên tuyến đó.</div></div></section>
-    </aside>
+      <details class="card lk-sec lk-near" ${hs.lkNearOpen?"open":""}><summary class="hd"><h2>${icon("link")}Hạng mục của tuyến khác nối vào ${esc(R.q)}</h2><span>${fmt(near.length)} hạng mục ${icon("chev")}</span></summary>
+        <div class="bd">${near.length ? lkRows(near) : `<div class="placeholder">${hs.lkTodo ? "Đã kiểm tra hết." : "Không có hạng mục nào ghi điểm đầu/cuối tại tuyến này."}</div>`}</div></details>
   </div>`}`;
 
-  const go = v => { v = lkCanon(v); if (!v) return; hs.lq = v; hs.lkTodo = false;
+  const go = v => { v = lkCanon(v); if (!v) return; hs.lq = v; hs.lkTodo = false; hs.lkSkip = 0;
     recent = [v, ...recent.filter(r => lkNorm(r) !== lkNorm(v))].slice(0, 8); try { localStorage.setItem(LK_RECENT, JSON.stringify(recent)); } catch(e) {}
     htLookup(); window.scrollTo({top:0, behavior:"smooth"}); };
   $("#lkForm").onsubmit = e => { e.preventDefault(); go($("#lkq").value); };
@@ -2967,6 +3067,9 @@ function htLookup(){
   $("#htView").querySelectorAll("[data-lq]").forEach(b => b.onclick = () => go(b.dataset.lq));
   $("#htView").querySelectorAll(".lk-item[data-k]").forEach(b => b.onclick = () => htOpen(b.dataset.k));
   const td = $("#lkTodo"); if (td) td.onchange = e => { hs.lkTodo = e.target.checked; htLookup(); };
+  const n5 = $("#lkNext5"); if (n5) n5.onclick = () => { hs.lkSkip = (hs.lkSkip||0) + 5; htLookup(); };
+  const p5 = $("#lkPrev5"); if (p5) p5.onclick = () => { hs.lkSkip = Math.max(0, (hs.lkSkip||0) - 5); htLookup(); };
+  const nd = $("#htView").querySelector(".lk-near"); if (nd) nd.ontoggle = () => { hs.lkNearOpen = nd.open; };
   if (!R) setTimeout(() => $("#lkq").focus(), 50);
 }
 
@@ -2994,7 +3097,7 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 $("#htView").addEventListener("click", e => { const tr = e.target.closest("tr[data-go]"); if (tr) location.hash = "#/ha-tang/" + tr.dataset.go; });
-$("#htView").addEventListener("submit", e => { if (e.target.id !== "lkQuick") return; e.preventDefault(); const v = $("#lkQuickIn").value.trim(); if (!v) return; hs.lq = lkCanon(v); hs.lkTodo = false;
+$("#htView").addEventListener("submit", e => { if (e.target.id !== "lkQuick") return; e.preventDefault(); const v = $("#lkQuickIn").value.trim(); if (!v) return; hs.lq = lkCanon(v); hs.lkTodo = false; hs.lkSkip = 0;
   try { const r = JSON.parse(localStorage.getItem(LK_RECENT) || "[]"); localStorage.setItem(LK_RECENT, JSON.stringify([hs.lq, ...r.filter(x => lkNorm(x) !== lkNorm(hs.lq))].slice(0,8))); } catch(err) {}
   location.hash = "#/ha-tang/tracuu"; });
 $("#scrim").onclick = () => { if (hs.sel) htClose(); else if (state.sel) closeDetail(); };
