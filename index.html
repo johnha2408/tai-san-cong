@@ -344,6 +344,46 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 32px;color:var(--faint);fon
 .statusgrid button.on.s-xc{background:var(--amber-soft);border-color:var(--amber);color:#b86e00}
 .statusgrid button.on.s-sc{background:var(--red-soft);border-color:var(--red);color:var(--red)}
 
+/* ---------- Tiến độ kiểm tra ---------- */
+.pgcard{display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:20px;align-items:center;padding:18px 22px;margin-top:16px}
+.pg-main{display:flex;align-items:center;gap:18px}
+.pg-ring{--p:0;width:112px;height:112px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%), var(--line2) 0)}
+.pg-ring>div{width:86px;height:86px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pg-ring b{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pg-ring span{font-size:10.5px;color:var(--muted);line-height:1.2}
+.pg-sum h3{margin:0 0 4px;font-size:15px;font-weight:700}
+.pg-sum p{margin:0 0 2px;font-size:14px;color:var(--ink2)}
+.pg-sum p b{font-size:18px;color:var(--ink)}
+.pg-sum small{display:block;color:var(--muted);font-size:12.5px}
+.pg-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px}
+.pg-row .t{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:5px}
+.pg-row .t span{color:var(--ink2);font-weight:600}
+.pg-row .t b{font-size:15px;font-variant-numeric:tabular-nums;color:var(--brand)}
+.pg-row small{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}
+.pg-row small b{color:var(--ink2)}
+.pgbar{display:block;height:8px;border-radius:99px;background:var(--line2);overflow:hidden;flex:1}
+.pgbar i{display:block;height:100%;border-radius:99px;min-width:0}
+.pgall{grid-template-columns:1fr;align-items:stretch}
+.pg-tbl{overflow-x:auto;margin:0 -22px -18px;border-top:1px solid var(--line)}
+.pg-tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.pg-tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);font-weight:600;text-align:left;padding:10px 16px;border-bottom:1px solid var(--line)}
+.pg-tbl td{padding:10px 16px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.pg-tbl tr:last-child td{border-bottom:0}
+.pg-tbl tbody tr{cursor:pointer}
+.pg-tbl tbody tr:hover{background:#fafaff}
+.pg-tbl .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg-tbl th:first-child,.pg-tbl td:first-child{padding-left:22px}
+.pg-tbl td:first-child{white-space:nowrap}
+.pg-tbl td:first-child b{vertical-align:middle}
+.pg-ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;margin-right:10px;vertical-align:middle}
+.pg-ic .ico{width:15px;height:15px}
+.pg-cell{display:flex;align-items:center;gap:10px}
+.pg-cell b{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.pg-ms{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--ink2);font-size:12.5px}
+.pg-ms em{font-style:normal;color:var(--faint)}
+@media (max-width:900px){.pgcard{grid-template-columns:1fr}}
+@media (max-width:760px){.pg-ring{width:96px;height:96px}.pg-ring>div{width:74px;height:74px}.pg-ring b{font-size:19px}.pgcard{padding:16px}.pg-tbl{margin:0 -16px -16px}}
+
 /* ---------- Khu vực đường ---------- */
 .kvwrap{display:flex;flex-direction:column}
 .kvg{border-bottom:1px solid var(--line)}
@@ -2108,6 +2148,46 @@ document.querySelector("svg symbol").parentNode.insertAdjacentHTML("beforeend", 
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 `);
 
+/* ---------- Tiến độ kiểm tra: hạng mục có đánh giá tình trạng hoặc có ảnh ---------- */
+const checked = d => !!(d.tinhTrang || hasPic(d));
+const PROG = {
+  duong:     [["Chiều dài đường","km",d=>d.dai,3],["Kiệt / hẻm","tuyến",d=>d.vaiTro==="Kiệt / hẻm"?1:0,0],["Tuyến chính, đường phố","tuyến",d=>d.vaiTro!=="Kiệt / hẻm"?1:0,0]],
+  cau:       [["Chiều dài cầu","m",d=>d.dai,1]],
+  cayxanh:   [["Cây xanh","cây",d=>d.tong,0],["Cây loại 3 (Ø > 50cm)","cây",d=>d.l3,0]],
+  congvien:  [["Diện tích","m²",d=>d.dt,0]],
+  den:       [["Cụm đèn","cụm",d=>d.sl,0]],
+  chieusang: [["Bóng đèn","bóng",d=>d.bong,0],["Tủ điều khiển","tủ",d=>d.tu,0],["Tuyến / đoạn","dòng",d=>d.tuyen.length,0]],
+  ben:       [["Diện tích bến bãi","m²",d=>d.sl,0]],
+  nhacho:    [["Diện tích nhà chờ","m²",d=>d.sl,2]],
+  thoatnuoc: [["Cống","m",d=>d.congNho+d.congLon,0],["Mương","m",d=>d.muongDat+d.muongNho+d.muongLon,0],["Hố ga","hố",d=>d.hoGa,0],["Vỉa hè","m²",d=>d.viaHe,0],["Kè","m",d=>d.ke,0]],
+};
+const pctf = (a, b) => b ? a / b * 100 : 0;
+const pctTxt = v => (v > 0 && v < 0.1 ? "<0,1" : fmt(v, v < 10 ? 1 : 0)) + "%";
+function catProgress(c, A){
+  const ck = A.filter(checked);
+  const measures = (PROG[c.id] || []).map(([lab, unit, f, dg]) => { const tot = sum(A, f), done = sum(ck, f); return {lab, unit, dg, tot, done, p:pctf(done, tot)}; }).filter(m => m.tot > 0);
+  return { n:A.length, done:ck.length, p:pctf(ck.length, A.length), rated:A.filter(d=>d.tinhTrang).length, pics:A.filter(hasPic).length, measures };
+}
+function progBar(p, color="var(--brand)"){ return `<span class="pgbar"><i style="width:${Math.min(100, p)}%;background:${color}"></i></span>`; }
+function progressCard(c, A){
+  const P = catProgress(c, A);
+  return `<section class="card pgcard">
+    <div class="pg-main">
+      <div class="pg-ring" style="--p:${P.p}"><div><b>${pctTxt(P.p)}</b><span>đã kiểm tra</span></div></div>
+      <div class="pg-sum">
+        <h3>Tiến độ kiểm tra</h3>
+        <p><b>${fmt(P.done)}</b> / ${fmt(P.n)} ${esc(c.unit)} đã kiểm tra</p>
+        <small>${fmt(P.rated)} có đánh giá tình trạng · ${fmt(P.pics)} có ảnh</small>
+      </div>
+    </div>
+    <div class="pg-list">${P.measures.map(m => `<div class="pg-row">
+      <div class="t"><span>${esc(m.lab)}</span><b>${pctTxt(m.p)}</b></div>
+      ${progBar(m.p)}
+      <small><b>${fmt(m.done, m.dg)}</b> / ${fmt(m.tot, m.dg)} ${esc(m.unit)}</small>
+    </div>`).join("")}</div>
+  </section>`;
+}
+
 /* ---------- Cấu hình 9 nhóm hạ tầng ---------- */
 const CATS = [
  { id:"duong", name:"Đường", icon:"road", t:"t-brand", pl:"PL01", items:HT.duong, unit:"tuyến",
@@ -2336,6 +2416,33 @@ function htNav(){
   const on = $("#catnav a.on"); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});
 }
 
+/* ---------- Tiến độ kiểm tra toàn bộ (trang tổng quan) ---------- */
+function overallProgress(all, rated, pics, bad){
+  const rows = CATS.map(c => ({c, P:catProgress(c, c.items.map(htRec))}));
+  const done = sum(rows, r => r.P.done), tot = sum(rows, r => r.P.n), p = pctf(done, tot);
+  const avg = sum(rows, r => r.P.p) / rows.length;
+  return `<section class="card pgcard pgall">
+    <div class="pg-main">
+      <div class="pg-ring" style="--p:${p}"><div><b>${pctTxt(p)}</b><span>hạng mục tổng</span></div></div>
+      <div class="pg-sum">
+        <h3>Tiến độ kiểm tra toàn bộ hạ tầng</h3>
+        <p><b>${fmt(done)}</b> / ${fmt(tot)} hạng mục đã kiểm tra</p>
+        <small>${fmt(rated)} có đánh giá · ${fmt(pics)} có ảnh · <span style="color:var(--red);font-weight:600">${fmt(bad)} xuống cấp / cần sửa</span></small>
+        <small>Trung bình 9 nhóm: <b>${pctTxt(avg)}</b></small>
+      </div>
+    </div>
+    <div class="pg-tbl"><table>
+      <thead><tr><th>Nhóm</th><th class="r">Hạng mục đã kiểm tra</th><th style="width:22%">Tiến độ</th><th>Theo khối lượng</th></tr></thead>
+      <tbody>${rows.map(({c,P}) => `<tr data-go="${c.id}">
+        <td><span class="pg-ic ${c.t}">${icon(c.icon)}</span><b>${esc(c.short||c.name)}</b></td>
+        <td class="r"><b>${fmt(P.done)}</b> / ${fmt(P.n)}</td>
+        <td><div class="pg-cell">${progBar(P.p)}<b>${pctTxt(P.p)}</b></div></td>
+        <td class="pg-ms">${P.measures.map(m => `<span>${esc(m.lab)}: <b>${pctTxt(m.p)}</b> <em>(${fmt(m.done,m.dg)}/${fmt(m.tot,m.dg)} ${esc(m.unit)})</em></span>`).join("")}</td>
+      </tr>`).join("")}</tbody>
+    </table></div>
+  </section>`;
+}
+
 /* ---------- Trang tổng quan ---------- */
 function htOverview(){
   $("#htTitle").textContent = "Tổng quan hạ tầng";
@@ -2353,11 +2460,7 @@ function htOverview(){
     ${kpi("Điện chiếu sáng", "5.594", "bóng", "bulb", "t-amber", "76 tủ điều khiển", "#/ha-tang/chieusang")}
     ${kpi("Cây xanh", "2.244", "cây", "tree", "t-green", "Công viên, điểm xanh 82.527 m²", "#/ha-tang/cayxanh")}
   </section>
-  <section class="kpis2">
-    <div class="mini" style="cursor:default"><span class="badge t-brand">${icon("tool")}</span><div><b>${fmt(rated)} / ${fmt(all.length)}</b><span>Hạng mục đã đánh giá tình trạng</span></div></div>
-    <div class="mini" style="cursor:default"><span class="badge t-blue">${icon("img")}</span><div><b>${fmt(pics)}</b><span>Hạng mục đã có ảnh</span></div></div>
-    <div class="mini" style="cursor:default"><span class="badge t-red">${icon("alert")}</span><div><b>${fmt(bad.length)}</b><span>Xuống cấp / cần sửa chữa</span></div></div>
-  </section>
+  ${overallProgress(all, rated, pics, bad.length)}
 
   <div class="card" style="margin-top:16px"><div class="hd"><h2>Danh mục hạ tầng</h2><span>Bấm để xem chi tiết</span></div><div class="bd"><div class="catgrid">
     ${CATS.map(c => { const A = c.items.map(htRec), [bn, bu] = c.big(A), r = A.filter(d=>d.tinhTrang).length;
@@ -2404,6 +2507,7 @@ function htCategory(c){
   const opts = k => { const set = new Set(); c.items.forEach(d => (Array.isArray(d[k]) ? d[k] : [d[k]]).forEach(v => v !== "" && v != null && set.add(String(v)))); return [...set].sort((a,b)=>a.localeCompare(b,"vi")); };
   $("#htView").innerHTML = `
   <section class="kpis">${c.kpis(A).map(([lab,num,small,ic,t])=>`<div class="kpi" style="cursor:default"><div class="row"><span class="lab">${lab}</span><span class="badge ${t}">${icon(ic)}</span></div><div class="num" style="font-size:28px">${num}</div><div class="foot"><span>${esc(small)}</span></div></div>`).join("")}</section>
+  ${progressCard(c, A)}
   <section class="card listcard">
     <div class="toolbar">
       ${c.route ? `<div class="seg" id="hview"><button data-v="kv" class="${hs.view==="kv"?"on":""}">${icon("grid")} Theo khu vực</button><button data-v="list" class="${hs.view==="list"?"on":""}">Danh sách</button></div>` : ""}
@@ -2638,6 +2742,7 @@ function route(){
   } else if (hs.sel) htClose();
 }
 window.addEventListener("hashchange", route);
+$("#htView").addEventListener("click", e => { const tr = e.target.closest("tr[data-go]"); if (tr) location.hash = "#/ha-tang/" + tr.dataset.go; });
 $("#scrim").onclick = () => { if (hs.sel) htClose(); else if (state.sel) closeDetail(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && hs.sel && !$("#lightbox").classList.contains("on")) htClose(); }, true);
 const _nvhLoadRemote = loadRemote;
