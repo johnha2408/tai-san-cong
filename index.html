@@ -381,6 +381,11 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 32px;color:var(--faint);fon
 .mpop .mst{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:6px}
 .mpop .mst::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .mpop small{display:block;color:#475569;font-size:12.5px;line-height:1.55}
+.mcats{display:flex;flex-direction:column;gap:3px;margin:8px 0 2px;padding:8px 10px;background:#f8fafc;border-radius:8px}
+.mcat{display:flex;align-items:center;gap:6px;font-size:12px;color:#334155}
+.mcat i{width:8px;height:8px;border-radius:50%;flex:none}
+.mcat em{font-style:normal;color:#dc2626;font-weight:600}
+.mpop .mtot{display:inline;font-size:13px}
 .mbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .mbtn button{border:1px solid #e2e8f0;background:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;color:#334155}
 .mbtn button:first-child{background:#5b3fd1;border-color:#5b3fd1;color:#fff}
@@ -2875,7 +2880,7 @@ $("#htDiscard").onclick = () => { if (confirm("Bỏ tất cả thay đổi hạ 
    ===================================================================== */
 const LK_RECENT = "nvh-phuxuan-tracuu-recent";
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const LK_STOP = /^(nhà|cuối|cụt|tổ(?=\s|$)|bờ|không\s*tên|cống|sông|hồ(?=\s|$)|trường|tuyến\s*số|đường\s*\d|ông(?=\s|$)|bà(?=\s|$)|chùa|ql|quốc lộ|\d+[a-z]?\/|\d+\s+(kiệt|nhà))/i;
+const LK_STOP = /^(nhà|cuối|cụt|tổ(?=\s|$)|bờ|không\s*tên|cống|sông|hồ(?=\s|$)|trường|tuyến\s*số|đường\s*\d|chùa|ql|quốc lộ|\d+[a-z]?\/|\d+\s+(kiệt|nhà))/i;
 const lkClean = s => String(s||"").replace(/^(Đ\.|Đường|đường|Chỉnh trang)\s*/i,"").replace(/\s*\(.*?\)\s*/g," ").replace(/\s+/g," ").trim();
 const lkNorm = s => norm(s).replace(/\s+/g," ").trim();
 
@@ -3133,7 +3138,7 @@ const MS = {   // màu theo tình trạng
   bad:    {c:"#eab308", l:"Có hạng mục xuống cấp", w:6},
   fix:    {c:"#dc2626", l:"Có hạng mục cần sửa chữa", w:6},
 };
-const MS_ORDER = ["fix","bad","todo","part","ok","none"];
+const MS_ORDER = ["fix","bad","part","todo","ok","none"];
 let MAP = null, MAPL = {}, mapLeafletP = null;
 const mapState = { zone:0, hide:new Set(), sel:null };
 
@@ -3147,29 +3152,42 @@ function loadLeaflet(){
   return mapLeafletP;
 }
 
-/* Tình trạng của một nét đường: kiệt theo chính nó; đường theo cả khu vực (tuyến chính + kiệt) */
+/* Mỗi nét đường thuộc một "tuyến" (theo tên). Tình trạng tuyến tính trên TẤT CẢ hạng mục nằm trên tuyến:
+   đường + kiệt, thoát nước – vỉa hè, chiếu sáng, cầu, đèn tín hiệu… Kiệt có hình riêng thì tính theo chính kiệt đó. */
+function wayKey(w){
+  if (w._sk !== undefined) return w._sk;
+  if (!ST) buildST();
+  const nm = w.t === "road" && kvByKey[w.g] ? kvByKey[w.g].name : w.n;
+  let k = lkNorm(streetName(nm) || "");
+  if (!ST.nodes.has(k) && w.t === "road") k = lkNorm(streetName(w.n) || "");
+  return (w._sk = ST.nodes.has(k) ? k : "");
+}
+const streetItemsCache = new Map();
+function streetItems(k){
+  if (!k || !ST || !ST.nodes.has(k)) return [];
+  return [...ST.nodes.get(k).items].map(key => findItem(key)).filter(Boolean).map(htRec);
+}
 function wayItems(w){
   if (w.t === "kiet") return [htRec(findItem(w.k))];
-  if (w.t === "road") return HT.duong.filter(d => d.g === w.g).map(htRec);
-  return [];
+  return streetItems(wayKey(w));
 }
 function statusOf(items){
   if (!items.length) return "none";
-  if (items.some(d => d.tinhTrang === "Cần sửa chữa")) return "fix";
+  if (items.some(d => d.tinhTrang === "Cần sửa chữa")) return "fix";   /* chỉ cần 1 hạng mục có đánh giá/ảnh là "đang kiểm tra" */
   if (items.some(d => d.tinhTrang === "Xuống cấp")) return "bad";
   const n = items.filter(checked).length;
   return n === items.length ? "ok" : n ? "part" : "todo";
 }
-function zoneGroups(z){ // các khu vực tuyến (nhóm) nằm trong vùng z (0 = toàn phường)
-  const ws = GEO.ways.filter(w => w.t !== "none" && (!z || w.z === z - 1));
-  const seen = new Map();
-  ws.forEach(w => { const key = w.t === "kiet" ? w.g : w.g; if (!seen.has(key)) seen.set(key, kvByKey[key]); });
-  return [...seen.values()].filter(Boolean);
+function zoneStreets(z){ // các tuyến (theo tên) có nét trên bản đồ trong vùng z (0 = toàn phường)
+  const ks = new Set();
+  GEO.ways.forEach(w => { if (!z || w.z === z - 1) { const k = w.t === "kiet" ? lkNorm(streetName(kvByKey[w.g]?.name || "")) : wayKey(w); if (k && ST.nodes.has(k)) ks.add(k); } });
+  return [...ks];
 }
 function zoneStats(z){
-  const gs = zoneGroups(z), its = gs.flatMap(g => HT.duong.filter(d => d.g === g.key)).map(htRec);
-  const done = its.filter(checked).length;
-  return { groups:gs, items:its, done, p:pctf(done, its.length), km:sum(its, d => d.dai) };
+  if (!ST) buildST();
+  const ks = zoneStreets(z), keys = new Set(); ks.forEach(k => ST.nodes.get(k).items.forEach(x => keys.add(x)));
+  const its = [...keys].map(findItem).filter(Boolean).map(htRec), done = its.filter(checked).length;
+  return { streets:ks, items:its, done, p:pctf(done, its.length), km:sum(its.filter(d => d.k.startsWith("duong-")), d => d.dai) };
 }
 
 function htMapPage(){
@@ -3201,13 +3219,13 @@ function mapInit(){
   });
   // tuyến chính được vẽ trên cùng
   MAPL.ways.filter(p => p._w.t !== "none").forEach(p => p.bringToFront());
-  mapRecolor();
+  mapRecolor(); mapPanel();
   if (mapState.zone) mapZone(mapState.zone, true); else MAP.fitBounds(L.latLngBounds(GEO.zones.flatMap(z => z.b)), { padding:[20,20] });
   setTimeout(() => MAP.invalidateSize(), 80);
 }
 function mapStyle(w, pl){
   const st = pl._st, m = MS[st], inZone = !mapState.zone || w.z === mapState.zone - 1, hidden = mapState.hide.has(st);
-  const sel = mapState.sel && w.t !== "none" && (w.g === mapState.sel);
+  const sel = mapState.sel && (wayKey(w) === mapState.sel || (w.t === "kiet" && lkNorm(streetName(kvByKey[w.g]?.name || "")) === mapState.sel));
   pl.setStyle({ color: sel ? "#111827" : m.c, weight: sel ? m.w + 3 : m.w, opacity: hidden ? 0 : inZone ? (st === "none" ? .85 : .95) : .12, dashArray: (w.t === "road" && !kvByKey[w.g]?.main && st !== "none") ? "8 6" : null });
   if (sel) pl.bringToFront();
 }
@@ -3226,35 +3244,43 @@ function mapZone(z, noAnim){
   mapPanel();
 }
 
+const CAT_LAB = {duong:"Đường, kiệt", thoatnuoc:"Thoát nước – vỉa hè", chieusang:"Chiếu sáng", cau:"Cầu", den:"Đèn tín hiệu", cayxanh:"Cây xanh", congvien:"Công viên", nhacho:"Nhà chờ", ben:"Bến bãi"};
+function catBreak(its){
+  const m = {}; its.forEach(d => { const c = d.k.split("-")[0]; (m[c] = m[c] || [0,0,0])[1]++; if (checked(d)) m[c][0]++; if (/Xuống cấp|Cần sửa/.test(d.tinhTrang||"")) m[c][2]++; });
+  return Object.entries(m).sort((a,b) => Object.keys(CAT_LAB).indexOf(a[0]) - Object.keys(CAT_LAB).indexOf(b[0]))
+    .map(([c,[d,n,bad]]) => `<span class="mcat"><i style="background:${d===n?MS.ok.c:d?MS.part.c:MS.todo.c}"></i>${CAT_LAB[c]||c}: <b>${d}/${n}</b>${bad?` <em>(${bad} cần chú ý)</em>`:""}</span>`).join("");
+}
 function mapPopupHTML(w){
-  if (w.t === "none") return `<div class="mpop"><b>${esc(w.n)}</b><span class="mst" style="--c:${MS.none.c}">Không thuộc danh mục bàn giao</span><small>Không phải kiểm tra.</small></div>`;
-  const g = kvByKey[w.g], its = wayItems(w), done = its.filter(checked).length, st = statusOf(its);
-  const main = g && g.main ? htRec(HT.duong[g.main - 1]) : null;
-  const kiet = its.filter(d => d.vaiTro === "Kiệt / hẻm");
+  const its = wayItems(w), st = statusOf(its);
+  if (!its.length) return `<div class="mpop"><b>${esc(w.n)}</b><span class="mst" style="--c:${MS.none.c}">Không thuộc danh mục bàn giao</span><small>Không có hạng mục nào cần kiểm tra trên tuyến này.</small></div>`;
+  const sk = wayKey(w), g = w.g ? kvByKey[w.g] : HT.khuVuc.find(x => lkNorm(streetName(x.name)) === sk);
+  const main = g && g.main ? htRec(HT.duong[g.main - 1]) : null, done = its.filter(checked).length;
+  const name = w.t === "kiet" ? its[0].ten : (ST.nodes.get(sk)?.name || w.n);
   return `<div class="mpop">
-    <b>${esc(w.t === "kiet" ? its[0].ten : g ? g.name : w.n)}</b>
+    <b>${esc(name)}</b>
     <span class="mst" style="--c:${MS[st].c}">${MS[st].l}</span>
-    ${w.t === "kiet" ? `<small>Kiệt thuộc khu vực ${esc(g ? g.name : "")} · ${fmt(its[0].dai,3)} km</small>` :
-      `<small>${main ? `Tuyến chính: ${main.tinhTrang ? esc(main.tinhTrang) : (hasPic(main) ? "đã có ảnh" : "chưa kiểm tra")} · ${fmt(main.dai,3)} km<br>` : "Tuyến chính không thuộc danh mục bàn giao<br>"}${kiet.length ? `Kiệt: ${kiet.filter(checked).length}/${kiet.length} đã kiểm tra<br>` : ""}Cả khu vực: <b>${done}/${its.length}</b> hạng mục đã kiểm tra</small>`}
+    <small>${w.t === "kiet" ? `Kiệt thuộc ${esc(g ? g.name : "")} · ${fmt(its[0].dai,3)} km` : `<b class="mtot">${done}/${its.length}</b> hạng mục trên tuyến đã kiểm tra`}</small>
+    ${w.t === "kiet" ? "" : `<div class="mcats">${catBreak(its)}</div>`}
     <div class="mbtn">
       ${w.t === "kiet" ? `<button data-mo="${w.k}">Mở kiệt</button>` : main ? `<button data-mo="${main.k}">Mở tuyến chính</button>` : ""}
-      ${w.t !== "kiet" ? `<button data-mg="${esc(w.g)}">Xem ${fmt(its.length)} tuyến</button>` : ""}
-      <button data-ml="${esc(g ? g.name : w.n)}">Tra cứu quanh đây</button>
+      ${g && w.t !== "kiet" ? `<button data-mg="${esc(g.key)}">Xem ${fmt(g.n)} tuyến đường, kiệt</button>` : ""}
+      <button data-ml="${esc(name.replace(/^Kiệt\s+\S+\s+/i,""))}">Tra cứu tất cả hạng mục</button>
     </div></div>`;
 }
 function mapPick(w, latlng){
-  if (w.t !== "none") { mapState.sel = w.g; MAPL.ways.forEach(pl => mapStyle(pl._w, pl)); mapPanel(); }
+  const sk = w.t === "kiet" ? lkNorm(streetName(kvByKey[w.g]?.name || "")) : wayKey(w);
+  if (sk) { mapState.sel = sk; MAPL.ways.forEach(pl => mapStyle(pl._w, pl)); mapPanel(); }
   const pop = L.popup({ maxWidth:280, className:"mpopw" }).setLatLng(latlng || w.c[Math.floor(w.c.length/2)]).setContent(mapPopupHTML(w)).openOn(MAP);
   const el = pop.getElement();
   el.querySelectorAll("[data-mo]").forEach(b => b.onclick = () => htOpen(b.dataset.mo));
   el.querySelectorAll("[data-mg]").forEach(b => b.onclick = () => htGoGroup(b.dataset.mg));
   el.querySelectorAll("[data-ml]").forEach(b => b.onclick = () => { hs.lq = lkCanon(b.dataset.ml); hs.lkSkip = 0; hs.lkTodo = false; location.hash = "#/ha-tang/tracuu"; });
 }
-function mapFocusGroup(gkey){
-  const ws = MAPL.ways.filter(pl => pl._w.g === gkey); if (!ws.length) return;
-  mapState.sel = gkey; MAPL.ways.forEach(pl => mapStyle(pl._w, pl));
+function mapFocusStreet(sk){
+  const ws = MAPL.ways.filter(pl => wayKey(pl._w) === sk); if (!ws.length) return;
+  mapState.sel = sk; MAPL.ways.forEach(pl => mapStyle(pl._w, pl));
   const b = L.latLngBounds(ws.flatMap(pl => pl._w.c)); MAP.flyToBounds(b, { padding:[60,60], maxZoom:17, duration:.5 });
-  const main = ws.find(pl => pl._w.t === "road") || ws[0];
+  const main = ws.find(pl => pl._w.t !== "kiet") || ws[0];
   setTimeout(() => mapPick(main._w, b.getCenter()), 550);
   mapPanel();
 }
@@ -3263,9 +3289,9 @@ function mapPanel(){
   const P = $("#mapPanel"); if (!P) return;
   const z = mapState.zone, S = zoneStats(z);
   const counts = {}; (MAPL.ways || []).forEach(pl => { if (!z || pl._w.z === z - 1) counts[pl._st] = (counts[pl._st]||0) + 1; });
-  const gstat = g => statusOf(HT.duong.filter(d => d.g === g.key).map(htRec));
-  const list = S.groups.map(g => { const its = HT.duong.filter(d => d.g === g.key).map(htRec); return {g, st:statusOf(its), done:its.filter(checked).length, n:its.length}; })
-    .sort((a,b) => MS_ORDER.indexOf(a.st) - MS_ORDER.indexOf(b.st) || b.n - a.n);
+  const gstat = g => statusOf(streetItems(lkNorm(streetName(g.name))).length ? streetItems(lkNorm(streetName(g.name))) : HT.duong.filter(d => d.g === g.key).map(htRec));
+  const list = S.streets.map(k => { const its = streetItems(k); return {k, name:ST.nodes.get(k).name, st:statusOf(its), done:its.filter(checked).length, n:its.length}; })
+    .sort((a,b) => MS_ORDER.indexOf(a.st) - MS_ORDER.indexOf(b.st) || (b.done>0) - (a.done>0) || b.n - a.n);
   const off = z ? [] : GEO.offmap.map(k => kvByKey[k]).filter(Boolean);
   P.innerHTML = `
     <div class="mp-zones">
@@ -3274,20 +3300,20 @@ function mapPanel(){
     </div>
     <div class="mp-head">
       <h3>${z ? `<span class="zdot" style="background:${ZONE_COL[z-1]}">${z}</span>Khu vực ${z} · ${esc(ZONE_NAMES[z-1]||"")}` : "Toàn phường Phú Xuân"}</h3>
-      <p><b>${fmt(S.done)}</b> / ${fmt(S.items.length)} tuyến đường, kiệt đã kiểm tra · <b>${pctTxt(S.p)}</b></p>
+      <p><b>${fmt(S.done)}</b> / ${fmt(S.items.length)} hạng mục đã kiểm tra · <b>${pctTxt(S.p)}</b></p>
       ${progBar(S.p, "var(--green)")}
-      <small>${fmt(S.groups.length)} khu vực tuyến · ${fmt(S.km,2)} km${z ? ` · tiêu biểu: ${esc(GEO.zones[z-1].top.join(", "))}` : ""}</small>
+      <small>${fmt(S.streets.length)} tuyến · ${fmt(S.km,2)} km đường, kiệt · gồm cả thoát nước, chiếu sáng, cầu, đèn${z ? ` · tiêu biểu: ${esc(GEO.zones[z-1].top.join(", "))}` : ""}</small>
     </div>
     <div class="mp-leg">${MS_ORDER.map(k => `<label class="${mapState.hide.has(k)?"off":""}"><input type="checkbox" data-hide="${k}" ${mapState.hide.has(k)?"":"checked"}><i style="background:${MS[k].c};height:${k==="none"?3:6}px"></i><span>${MS[k].l}</span><em>${fmt(counts[k]||0)}</em></label>`).join("")}
-      <div class="hint">Số bên phải là số đoạn đường trên bản đồ. Nét đứt: tuyến chính không bàn giao, chỉ quản lý kiệt.</div></div>
+      <div class="hint">Màu tính trên mọi hạng mục nằm trên tuyến: đường, kiệt, thoát nước – vỉa hè, chiếu sáng, cầu, đèn. Chỉ cần 1 hạng mục có đánh giá hoặc ảnh là “đang kiểm tra”. Số bên phải là số đoạn đường trên bản đồ.</div></div>
     <div class="mp-list">
       <div class="mp-lh">Tuyến trong ${z ? "khu vực" : "phường"} <span>${fmt(list.length)}</span></div>
-      ${list.map(r => `<button data-g="${esc(r.g.key)}" class="${mapState.sel===r.g.key?"on":""}"><i style="background:${MS[r.st].c}"></i><b>${esc(r.g.name)}</b><small>${r.done}/${r.n}</small></button>`).join("")}
+      ${list.map(r => `<button data-sk="${esc(r.k)}" class="${mapState.sel===r.k?"on":""}"><i style="background:${MS[r.st].c}"></i><b>${esc(r.name)}</b><small>${r.done}/${r.n}</small></button>`).join("")}
       ${off.length ? `<div class="mp-lh" style="margin-top:12px">Chưa có trên bản đồ <span>${off.length}</span></div>${off.map(g => `<button data-gg="${esc(g.key)}"><i style="background:${MS[gstat(g)].c};opacity:.5"></i><b>${esc(g.name)}</b><small>${g.n}</small></button>`).join("")}<div class="hint">Không tìm thấy tên trên OpenStreetMap; vẫn xem và cập nhật được ở mục Đường.</div>` : ""}
     </div>`;
   P.querySelectorAll("[data-z]").forEach(b => b.onclick = () => mapZone(+b.dataset.z));
   P.querySelectorAll("[data-hide]").forEach(cb => cb.onchange = () => { cb.checked ? mapState.hide.delete(cb.dataset.hide) : mapState.hide.add(cb.dataset.hide); mapRecolor(); mapPanel(); });
-  P.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { if (MAP) mapFocusGroup(b.dataset.g); if (window.innerWidth < 900) $("#mapBox").scrollIntoView({behavior:"smooth"}); });
+  P.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { if (MAP) mapFocusStreet(b.dataset.sk); if (window.innerWidth < 900) $("#mapBox").scrollIntoView({behavior:"smooth"}); });
   P.querySelectorAll("[data-gg]").forEach(b => b.onclick = () => htGoGroup(b.dataset.gg));
 }
 
