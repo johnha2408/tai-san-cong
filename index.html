@@ -713,7 +713,7 @@ td>b+.bgline,td>.bgline{display:flex;margin-top:2px}
 .bbnotes{margin-top:14px;font-size:13px;background:var(--bg2,#f8fafc);border-radius:12px;padding:12px 14px}
 .bbnotes ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
 .bbnotes a{color:var(--brand)}
-.mp-mode{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 2px;font-size:12.5px}
+.mp-mode{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 2px;padding:0 16px;font-size:12.5px}
 .mp-mode span{color:var(--faint);font-weight:600;margin-right:2px}
 .mp-mode button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink2)}
 .mp-mode button.on{background:#0f766e;border-color:#0f766e;color:#fff}
@@ -723,12 +723,14 @@ td>b+.bgline,td>.bgline{display:flex;margin-top:2px}
 .mp-cats{padding:12px 14px 4px;border-top:1px solid var(--line2)}
 .mp-cats .mp-lh a{color:var(--brand);font-weight:600;text-decoration:none}
 .mpc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.mpc-grid button{position:relative;display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 8px;font:inherit;cursor:pointer}
-.mpc-grid button .badge{grid-row:1/3;width:30px;height:30px;border-radius:9px}
-.mpc-grid button b{font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:18px}
-.mpc-grid button small{font-size:11.5px;color:#c2410c;font-weight:600;line-height:1.25}
+.mpc-grid button{display:flex;align-items:center;gap:8px;min-width:0;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 7px;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.mpc-grid button .badge{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px}
+.mpc-grid button .badge .ico{width:18px;height:18px}
+.mpc-grid button .t{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;flex:1}
+.mpc-grid button b{font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpc-grid button small{font-size:11px;line-height:1.25;color:#c2410c;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpc-grid button small strong{font-weight:700}
 .mpc-grid button.zero small{color:#15803d}
-.mpc-grid button em{position:absolute;top:6px;right:7px;font-style:normal;font-size:10.5px;font-weight:700;background:#fff7ed;color:#c2410c;border-radius:99px;padding:0 6px}
 .mpc-grid button:hover{border-color:var(--brand)}
 .mpc-grid button.on{border-color:var(--brand);background:#f5f3ff;box-shadow:0 0 0 2px rgba(124,58,237,.18)}
 .mpc-on{margin-top:8px;font-size:12.5px;background:#f5f3ff;color:#5b21b6;border-radius:10px;padding:7px 10px}
@@ -750,6 +752,9 @@ td>b+.bgline,td>.bgline{display:flex;margin-top:2px}
 .placebar small{color:#cbd5e1}
 .placebar .btn{height:30px;padding:0 12px;flex:none}
 .mapbox.placing,.mapbox.placing .leaflet-interactive{cursor:crosshair!important}
+.mp-leg label.pt{grid-template-columns:14px 1fr auto;cursor:default}
+.mp-leg label.pt i{width:12px;height:12px;border-radius:50%;justify-self:center}
+.mp-leg label.pt i.u{background:transparent;border:2px dashed #f97316;width:10px;height:10px}
 
 </style>
 </head>
@@ -3578,7 +3583,8 @@ function mapCatSection(z){
   const seen = new Set(); streets.forEach(k => streetItems(k).forEach(d => { if (!seen.has(d.k)) { seen.add(d.k); if (!checked(d)) todoIt[catOf(d)] = (todoIt[catOf(d)]||0) + 1; } }));
   MAP_PTS.forEach(c => todoIt[c] = ptsIn(c, z).filter(d => !checked(d)).length);
   const btn = c => { const C = catById(c), pt = MAP_PTS.includes(c), n = pt ? todoIt[c] : (todoSt[c] || 0);
-    return `<button data-mcat="${c}" class="${mapState.cat===c?"on":""} ${n?"":"zero"}"><span class="badge ${C.t}">${icon(C.icon)}</span><b>${esc(C.short||C.name)}</b><small>${n ? `${fmt(n)} ${pt ? (c === "cau" ? "cầu" : "điểm") : "tuyến"} cần kiểm tra` : "Đã kiểm tra hết"}</small>${!pt && todoIt[c] ? `<em title="${fmt(todoIt[c])} ${esc(C.unit)} chưa kiểm tra">${fmt(todoIt[c])}</em>` : ""}</button>`; };
+    const u = pt ? (c === "cau" ? "cầu" : "điểm") : "tuyến";
+    return `<button data-mcat="${c}" class="${mapState.cat===c?"on":""} ${n?"":"zero"}" title="${esc(C.name)}: ${n ? `${fmt(n)} ${u} cần kiểm tra` : "đã kiểm tra hết"}${!pt && todoIt[c] ? ` · ${fmt(todoIt[c])} ${esc(C.unit)} chưa kiểm tra` : ""}"><span class="badge ${C.t}">${icon(C.icon)}</span><span class="t"><b>${esc(C.short||C.name)}</b><small>${n ? `<strong>${fmt(n)}</strong> ${u} cần KT` : "✓ Đã kiểm tra hết"}</small></span></button>`; };
   return `<div class="mp-cats">
     <div class="mp-lh">Hạng mục <span>${mapState.cat ? `<a href="#" data-mcat="${mapState.cat}">Bỏ chọn</a>` : "Bấm để xem tuyến cần kiểm tra"}</span></div>
     <div class="mpc-grid">${[...MAP_CATS, ...MAP_PTS.filter(c => !MAP_CATS.includes(c))].map(btn).join("")}</div>
@@ -3625,8 +3631,8 @@ function mapPanel(){
     ${mapCatSection(z)}
     <div class="mp-mode"><span>Tô màu theo</span><button data-mode="kt" class="${mapState.mode!=="bg"?"on":""}">Kiểm tra</button><button data-mode="bg" class="${mapState.mode==="bg"?"on":""}">Bàn giao</button></div>
     ${MAP_PTS.includes(mapState.cat) ? (() => { const its = ptsIn(mapState.cat, z), n = f => its.filter(f).length; return `<div class="mp-leg">
-      ${[["#f97316","Chưa kiểm tra",d=>d.ll && !checked(d)],["#16a34a","Đã kiểm tra",d=>d.ll && checked(d) && !/Xuống cấp|Cần sửa/.test(d.tinhTrang||"")],["#eab308","Xuống cấp",d=>d.tinhTrang==="Xuống cấp"],["#dc2626","Cần sửa chữa",d=>d.tinhTrang==="Cần sửa chữa"]].map(([c,l,f]) => `<label><i style="background:${c};height:10px;width:10px;border-radius:50%"></i><span>${l}</span><em>${fmt(n(f))}</em></label>`).join("")}
-      <label><i style="height:10px;width:10px;border-radius:50%;border:2px dashed #f97316;background:transparent"></i><span>Vị trí ước lượng – cần xác nhận</span><em>${fmt(n(d => d.ll && d.llU))}</em></label>
+      ${[["#f97316","Chưa kiểm tra",d=>d.ll && !checked(d)],["#16a34a","Đã kiểm tra",d=>d.ll && checked(d) && !/Xuống cấp|Cần sửa/.test(d.tinhTrang||"")],["#eab308","Xuống cấp",d=>d.tinhTrang==="Xuống cấp"],["#dc2626","Cần sửa chữa",d=>d.tinhTrang==="Cần sửa chữa"]].map(([c,l,f]) => `<label class="pt"><i style="background:${c}"></i><span>${l}</span><em>${fmt(n(f))}</em></label>`).join("")}
+      <label class="pt"><i class="u"></i><span>Vị trí ước lượng – cần xác nhận</span><em>${fmt(n(d => d.ll && d.llU))}</em></label>
       <div class="hint">${mapState.cat === "cau" ? "Đoạn tô đậm là chính cây cầu; các tuyến đường để màu xám." : "Các điểm không gắn với tuyến đường, nên tuyến đường để màu xám."} Số bên phải là số ${esc(catById(mapState.cat).unit)}.</div></div>`; })() : `<div class="mp-leg">${msOrder().map(k => `<label class="${mapState.hide.has(k)?"off":""}"><input type="checkbox" data-hide="${k}" ${mapState.hide.has(k)?"":"checked"}><i style="background:${MS[k].c};height:${k==="none"?3:6}px"></i><span>${MS[k].l}</span><em>${fmt(counts[k]||0)}</em></label>`).join("")}
       <div class="hint">${mapState.mode === "bg" ? `Theo Biên bản bàn giao ${BB.ngay}: đường xanh ngọc nằm trong PL02 (152 tuyến Trung tâm QLHT chuyển sang). Màu tím: tuyến đường do phường quản lý sẵn nhưng có thoát nước, chiếu sáng, cầu hoặc đèn được bàn giao theo BB.` : "Màu tính trên mọi hạng mục nằm trên tuyến: đường, kiệt, thoát nước – vỉa hè, chiếu sáng, cầu, đèn. Chỉ cần 1 hạng mục có đánh giá hoặc ảnh là “đang kiểm tra”."} Số bên phải là số đoạn đường trên bản đồ.</div></div>`}
     <div class="mp-list" id="mpList">
