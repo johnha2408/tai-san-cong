@@ -360,6 +360,44 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 32px;color:var(--faint);fon
 .mbtn .mlink{display:inline-flex;align-items:center;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;color:#334155;text-decoration:none}
 @media (max-width:760px){.catmapbox{height:340px}.cm-leg{display:none}}
 
+/* ---------- Điểm báo hỏng ---------- */
+.pinbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pinbar #pinAdd{background:#dc2626;border-color:#dc2626;box-shadow:0 4px 12px rgba(220,38,38,.25)}
+.pinbar #pinAdd.on{background:#7f1d1d;border-color:#7f1d1d}
+.pinbar .pincount{margin-left:auto;font-weight:700;color:#dc2626;font-size:13px}
+.pintip{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13px;font-weight:600}
+.pintip a{color:#991b1b}
+.catmapbox.placing,.catmapbox.placing .leaflet-interactive{cursor:crosshair!important}
+.catmapbox.placing{outline:3px solid #dc2626;outline-offset:-3px}
+.pinmk span{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);color:#fff;font-weight:900;font-size:15px}
+.pinmk b{display:block;transform:rotate(45deg);line-height:1}
+.pinb{display:inline-flex;align-items:center;margin-left:8px;background:#fee2e2;color:#b91c1c;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:99px;vertical-align:middle}
+.pinf{display:flex;flex-direction:column;gap:4px;font-family:inherit}
+.pinf>b{font-size:14.5px}
+.pinf small{color:#64748b;font-size:12px}
+.pinf label{font-size:12px;font-weight:600;color:#334155;margin-top:6px}
+.pinf label em{font-weight:400;color:#94a3b8;font-style:normal}
+.pinf select,.pinf input,.pinf textarea{font:inherit;font-size:13px;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;width:100%;box-sizing:border-box}
+.pf-types{display:flex;flex-wrap:wrap;gap:5px}
+.pf-types button{font:inherit;font-size:12px;border:1px solid #e2e8f0;background:#fff;border-radius:99px;padding:5px 10px;cursor:pointer;font-weight:600;color:#334155}
+.pf-types button.on{background:#dc2626;border-color:#dc2626;color:#fff}
+.pf-btn{display:flex;gap:6px;margin-top:10px}
+.pf-btn button{font:inherit;font-size:13px;font-weight:700;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid #e2e8f0;background:#fff}
+.pf-btn .pf-save{background:#5b3fd1;border-color:#5b3fd1;color:#fff;flex:1}
+.mbtn .pf-del{background:#fff!important;color:#dc2626!important;border-color:#fecaca!important}
+.pinimgs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pinimgs img{width:72px;height:54px;object-fit:cover;border-radius:6px;cursor:zoom-in}
+.pinlist{margin-top:12px}
+.pinlh{display:flex;justify-content:space-between;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#b91c1c;font-weight:700;padding:6px 2px}
+.pinrow{width:100%;display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line2);background:none;padding:9px 4px;cursor:pointer}
+.pinrow:hover{background:#fef2f2}
+.pinrow.static{cursor:default}.pinrow.static:hover{background:none}
+.pinrow i{width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center}
+.pinrow b{display:block;font-size:13px}
+.pinrow small{display:block;color:var(--muted);font-size:12px}
+.pinrow em{font-style:normal;font-size:12px;color:var(--faint);white-space:nowrap}
+.pindone summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted);padding:8px 2px}
+
 /* ---------- Bản đồ ---------- */
 .mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;height:calc(100vh - 250px);min-height:560px}
 .mapbox{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#e9edf3;z-index:0}
@@ -2397,7 +2435,7 @@ const CATS = [
    big: A => [fmt(sum(A,d=>d.sl)), "cụm"], facts: A => [["Hoạt động bình thường", fmt(A.filter(d=>/bình thường/i.test(d.tinhTrangGoc)).length)]],
    kpis: A => [["Cụm đèn tín hiệu", fmt(sum(A,d=>d.sl)), "cụm","signal","t-red"], ["Hoạt động bình thường", fmt(A.filter(d=>/bình thường/i.test(d.tinhTrangGoc)).length), "theo phụ lục","check","t-green"], ["Cần chú ý (cập nhật)", fmt(A.filter(d=>/Xuống cấp|Cần sửa/.test(htRec(d).tinhTrang||"")).length), "cụm","alert","t-amber"]],
    filters:[],
-   cols:[ {h:"Vị trí cụm", k:"ten", r:d=>`<b>${esc(d.ten.replace(/^Cụm THGT /,""))}</b>`}, {h:"Theo phụ lục", k:"tinhTrangGoc", r:d=>`<span class="tag plain g-green">${esc(d.tinhTrangGoc)}</span>`}, {h:"Số cụm", k:"sl", num:1, r:d=>cl("Số cụm")+fmt(d.sl)} ],
+   cols:[ {h:"Vị trí cụm", k:"ten", r:d=>`<b>${esc(d.ten.replace(/^Cụm THGT /,""))}</b>${pinBadge(d.k)}`}, {h:"Theo phụ lục", k:"tinhTrangGoc", r:d=>`<span class="tag plain g-green">${esc(d.tinhTrangGoc)}</span>`}, {h:"Số cụm", k:"sl", num:1, r:d=>cl("Số cụm")+fmt(d.sl)} ],
    geo:true, search:d=>[d.ten], title:d=>d.ten.replace(/^Cụm THGT /,"Ngã ba/tư "), sub:d=>"Cụm đèn tín hiệu giao thông", mapQ:d=>d.ll ? d.ll.join(",") : hue(d.ten.replace(/^Cụm THGT /,"").replace(/Ng\./g,"Nguyễn ").replace(/P\.Hưng/,"Phùng Hưng").replace(/\s*-\s*/g," giao ")),
    info:d=>[["Vị trí",d.ten],["Khối lượng",fmt(d.sl)+" cụm"],["Tình trạng theo phụ lục",d.tinhTrangGoc],["Trang PDF",d.trang]] },
 
@@ -2405,7 +2443,7 @@ const CATS = [
    big: A => [fmt(sum(A,d=>d.bong)), "bóng"], facts: A => [["Tủ điều khiển", fmt(sum(A,d=>d.tu))], ["Nhóm tủ", fmt(A.length)]],
    kpis: A => [["Tổng số bóng", fmt(sum(A,d=>d.bong)), "bóng","bulb","t-amber"], ["Tủ điều khiển", fmt(sum(A,d=>d.tu)), "tủ","grid","t-brand"], ["Số tuyến/đoạn", fmt(sum(A,d=>d.tuyen.length)), `dòng trong phụ lục · ${A.length} nhóm`,"road","t-blue"], ["Phường đã bàn giao", fmt(A.filter(d=>d.nhom==="Phường đã bàn giao").length), "nhóm · "+fmt(sum(A.filter(d=>d.nhom==="Phường đã bàn giao"),d=>d.bong))+" bóng","link","t-green"]],
    filters:[["nhom","Nhóm quản lý"]],
-   cols:[ {h:"Nhóm tủ", k:"tt", r:d=>`<b>${esc(d.ten)}</b><div class="muted ellip" style="font-size:12.5px;max-width:380px">${esc(d.cacTuyen.join(", "))}</div>`}, {h:"Nhóm", k:"nhom", r:d=>`<span class="muted" style="font-size:12.5px">${esc(d.nhom)}</span>`}, {h:"Tuyến", k:"nTuyen", num:1, r:d=>cl("Tuyến")+fmt(d.tuyen.length)}, {h:"Tủ", k:"tu", num:1, r:d=>cl("Tủ")+fmt(d.tu||null)}, {h:"Số bóng", k:"bong", num:1, r:d=>cl("Bóng")+`<b>${fmt(d.bong)}</b>`} ],
+   cols:[ {h:"Nhóm tủ", k:"tt", r:d=>`<b>${esc(d.ten)}</b>${pinBadge(d.k)}<div class="muted ellip" style="font-size:12.5px;max-width:380px">${esc(d.cacTuyen.join(", "))}</div>`}, {h:"Nhóm", k:"nhom", r:d=>`<span class="muted" style="font-size:12.5px">${esc(d.nhom)}</span>`}, {h:"Tuyến", k:"nTuyen", num:1, r:d=>cl("Tuyến")+fmt(d.tuyen.length)}, {h:"Tủ", k:"tu", num:1, r:d=>cl("Tủ")+fmt(d.tu||null)}, {h:"Số bóng", k:"bong", num:1, r:d=>cl("Bóng")+`<b>${fmt(d.bong)}</b>`} ],
    geo:true, search:d=>[d.ten,...d.cacTuyen,d.ghiChuGoc], title:d=>d.ten, sub:d=>`${fmt(d.bong)} bóng · ${d.cacTuyen.slice(0,3).join(", ")}${d.cacTuyen.length>3?"…":""}`, mapQ:d=>hue(d.cacTuyen[0]),
    info:d=>[["Các tuyến",d.cacTuyen.join(", ")],["Số bóng",fmt(d.bong)],["Tủ điều khiển",fmt(d.tu||null)],["Nhóm",d.nhom],["Ghi chú phụ lục",d.ghiChuGoc],["Trang PDF",d.trang]],
    extra:d=>`<div class="box"><h4>${icon("bulb")}Chi tiết theo tuyến (${d.tuyen.length})</h4><div class="segwrap"><table class="segtbl"><thead><tr><th>Lý trình / tuyến</th><th class="num">Bóng</th><th class="num">Tủ</th><th>Ghi chú</th></tr></thead><tbody>${d.tuyen.map(t=>`<tr><td>${esc(t.ten)}</td><td class="num">${fmt(t.bong)}</td><td class="num">${t.tu?fmt(t.tu):""}</td><td class="muted">${esc(t.ghiChu)}</td></tr>`).join("")}</tbody></table></div></div>` },
@@ -2684,8 +2722,8 @@ function htCategory(c){
   ${c.geo ? `<section class="card catmap">
     <div class="hd"><h2>${icon("pin")}Bản đồ ${esc(c.name.toLowerCase())} · ${fmt(A.filter(d=>!checked(d)).length)} vị trí cần kiểm tra</h2>
       <span class="cm-leg"><i style="background:#f97316"></i>Chưa kiểm tra<i style="background:#16a34a"></i>Đã kiểm tra<i style="background:#eab308"></i>Xuống cấp<i style="background:#dc2626"></i>Cần sửa chữa</span></div>
-    <div class="bd"><div id="catMap" class="catmapbox"><div class="map-loading">${icon("pin")}Đang tải bản đồ…</div></div>
-      <div class="hint">${c.id === "chieusang" ? "Mỗi tủ là một điểm đánh số; đường tô màu là các tuyến tủ đó chiếu sáng (theo tên trong phụ lục). Bấm điểm hoặc tuyến để xem và cập nhật. Rê chuột trên bảng để làm nổi tủ." : "Bấm vào điểm trên bản đồ để xem và cập nhật. Đoạn đường tô màu là các tuyến giao nhau tại nút cần kiểm tra."}</div><div id="cmNote" class="hint"></div></div>
+    <div class="bd">${pinBar(c)}<div id="catMap" class="catmapbox"><div class="map-loading">${icon("pin")}Đang tải bản đồ…</div></div>
+      <div class="hint">${c.id === "chieusang" ? "Mỗi tủ là một điểm đánh số; đường tô màu là các tuyến tủ đó chiếu sáng (theo tên trong phụ lục). Bấm điểm hoặc tuyến để xem và cập nhật. Rê chuột trên bảng để làm nổi tủ." : "Bấm vào điểm trên bản đồ để xem và cập nhật. Đoạn đường tô màu là các tuyến giao nhau tại nút cần kiểm tra."}</div><div id="cmNote" class="hint"></div><div id="pinList" class="pinlist"></div></div>
   </section>` : ""}
   <section class="card listcard">
     <div class="toolbar">
@@ -2716,7 +2754,7 @@ function htCategory(c){
   $("#htView").querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; hs.dir = hs.sort === k ? -hs.dir : 1; hs.sort = k; htCategory(c); });
   if (!kvMode) $("#hmoreBtn").onclick = () => { hs.limit += 200; rerender(); };
   rerender();
-  if (c.geo) catMapRender(c);
+  if (c.geo) { pinModeSet(false); pinBarWire(c); catMapRender(c); }
 }
 
 function htSubbar(c, rows, label){
@@ -2789,6 +2827,7 @@ function htOpen(key, edit=false){
       <div class="box"><h4>${icon("info")}Thông tin theo phụ lục ${esc(c.pl)}</h4><dl class="kv">${info.map(([l,v])=>`<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         ${q && !c.route?`<div class="hint">Bản đồ tìm theo: ${esc(q)}</div>`:""}</div>
       ${c.extra ? c.extra(d) : ""}
+      ${c.geo ? (() => { const ps = pinsOf(d.k); return `<div class="box"><h4>${icon("alert")}Điểm báo hỏng ${ps.length ? `<span class="muted" style="font-weight:500">(${ps.filter(pinOpen).length} đang mở / ${ps.length})</span>` : ""}</h4>${ps.length ? ps.map(p => `<div class="pinrow static"><i style="background:${pinColor(p)}">${pinOpen(p) ? "!" : "✓"}</i><span><b>${esc(p.loai)}${p.soBong ? ` · ${esc(p.soBong)} bóng` : ""}</b><small>${esc(p.duong || "")}${p.ghiChu ? " · " + esc(p.ghiChu) : ""}</small></span><em>${esc(pinOpen(p) ? p.ngayTao || "" : "Sửa " + (p.ngayXong||""))}</em></div>`).join("") : `<div class="placeholder">${icon("check")}Chưa có điểm báo hỏng.</div>`}<div class="hint">Đánh dấu điểm hỏng bằng nút “⚠ Đánh dấu điểm hỏng” trên bản đồ của trang ${esc(c.name)}.</div></div>`; })() : ""}
       <div class="box"><h4>${icon("tool")}Tình trạng hiện tại</h4>
         ${d.tinhTrang||d.ghiChu ? `<dl class="kv"><dt>Tình trạng</dt><dd>${d.tinhTrang?`<span class="tag ${stTag(d.tinhTrang)}">${esc(d.tinhTrang)}</span>`:'<span class="muted">Chưa đánh giá</span>'}</dd>${d.ngayKiemTra?`<dt>Ngày kiểm tra</dt><dd>${esc(d.ngayKiemTra)}</dd>`:""}${d.ghiChu?`<dt>Ghi chú</dt><dd style="white-space:pre-line">${esc(d.ghiChu)}</dd>`:""}</dl>`
           : `<div class="placeholder">${icon("tool")}Chưa đánh giá tình trạng – bấm “Cập nhật”</div>`}
@@ -2888,14 +2927,15 @@ async function htLoadRemote(){
     else if (location.protocol.startsWith("http")) { const res = await fetch(HT_FILE + "?v=" + Date.now(), {cache:"no-store"}); if (res.ok) r = await res.json(); }
     if (r && typeof r === "object") htRemote = r;
   } catch(e) {}
+  await pinLoad();
 }
 function htRenderBanner(){
-  const n = Object.keys(htLocal).length;
-  $("#htBanner").classList.toggle("on", n > 0);
-  $("#htBannerText").innerHTML = `Có <b>${n}</b> hạng mục hạ tầng đã cập nhật trên trình duyệt này nhưng chưa đưa lên GitHub.`;
+  const n = Object.keys(htLocal).length, np = typeof pinsLocal === "object" ? Object.keys(pinsLocal).length : 0;
+  $("#htBanner").classList.toggle("on", n + np > 0);
+  $("#htBannerText").innerHTML = `Có ${n ? `<b>${n}</b> hạng mục hạ tầng` : ""}${n && np ? " và " : ""}${np ? `<b>${np}</b> điểm báo hỏng` : ""} đã cập nhật trên trình duyệt này nhưng chưa đưa lên GitHub.`;
   $("#htPush").style.display = ghOn() ? "" : "none";
 }
-$("#htPush").onclick = async () => { try { toast("Đang đưa lên GitHub…", false, 0); await htPush({...htLocal}, `Cập nhật ${Object.keys(htLocal).length} hạng mục hạ tầng`); htLocal = {}; htSaveLocal(); htRefresh(hs.sel); toast("Đã đưa tất cả thay đổi lên GitHub."); } catch(e) { toast("Không lưu được: " + e.message, true, 6000); } };
+$("#htPush").onclick = async () => { try { toast("Đang đưa lên GitHub…", false, 0); if (Object.keys(htLocal).length) await htPush({...htLocal}, `Cập nhật ${Object.keys(htLocal).length} hạng mục hạ tầng`); if (Object.keys(pinsLocal).length) await pinPush(`Cập nhật ${Object.keys(pinsLocal).length} điểm báo hỏng`); htLocal = {}; htSaveLocal(); htRefresh(hs.sel); toast("Đã đưa tất cả thay đổi lên GitHub."); } catch(e) { toast("Không lưu được: " + e.message, true, 6000); } };
 $("#htExport").onclick = () => { const blob = new Blob([JSON.stringify({...htRemote, ...htLocal}, null, 1)], {type:"application/json"}); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = HT_FILE; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000); };
 $("#htDiscard").onclick = () => { if (confirm("Bỏ tất cả thay đổi hạ tầng chưa đưa lên GitHub?")) { htLocal = {}; htSaveLocal(); htRefresh(hs.sel); } };
 
@@ -3416,7 +3456,7 @@ function catMapRender(c){
     });
     const fit = () => { CATMAP.invalidateSize(); CATMAP.fitBounds(L.latLngBounds(A.map(d => d.ll)), { padding:[30,30], maxZoom:16 }); };
     fit(); setTimeout(fit, 120);
-    catLabels(CATMAP, 16);
+    catLabels(CATMAP, 16); pinLayer(c);
     // rê chuột trên bảng → làm nổi điểm tương ứng
     document.querySelectorAll("#htbody tr[data-k]").forEach(tr => {
       const i = A.findIndex(d => d.k === tr.dataset.k); if (i < 0) return;
@@ -3492,7 +3532,7 @@ function csMap(c, box){
   const located = T.filter(t => t.ll);
   const fit = () => { CATMAP.invalidateSize(); if (located.length) CATMAP.fitBounds(L.latLngBounds(located.map(t => t.ll)), { padding:[30,30], maxZoom:16 }); };
   fit(); setTimeout(fit, 120);
-  catLabels(CATMAP, 16);
+  catLabels(CATMAP, 16); window.CS_T = T; pinLayer(c);
   const nm = $("#cmNote"); if (nm) nm.innerHTML = `${located.length}/${A.length} tủ xác định được vị trí trên bản đồ${T.some(t=>t.approx)?" (viền nét đứt: vị trí ước theo tuyến chính của kiệt)":""}. ${A.length - located.length ? `Chưa có vị trí: ${T.filter(t=>!t.ll).map(t=>"tủ "+t.d.tt).join(", ")} – tuyến chỉ là kiệt / mốc không có trên OpenStreetMap.` : ""}`;
   document.querySelectorAll("#htbody tr[data-k]").forEach(tr => {
     tr.onmouseenter = () => csHot(tr.dataset.k, true);
@@ -3506,6 +3546,199 @@ function csPop(c, t, at){
     <small>${d.tu ? `${d.tu} tủ điều khiển · ` : ""}${esc(d.nhom)}<br>Tuyến: ${esc(d.cacTuyen.slice(0,8).join(", "))}${d.cacTuyen.length>8?"…":""}<br><em style="color:#94a3b8;font-style:normal">${t.keys.length ? `${t.keys.length} tuyến vẽ được trên bản đồ` : "Không vẽ được tuyến – vị trí ước lượng"}</em></small>
     <div class="mbtn"><button data-mo="${d.k}">Mở chi tiết / cập nhật</button>${t.ll ? `<a class="mlink" href="https://www.google.com/maps/dir/?api=1&destination=${t.ll[0].toFixed(6)},${t.ll[1].toFixed(6)}" target="_blank" rel="noopener">Chỉ đường</a>` : ""}</div></div>`).openOn(CATMAP);
   pop.getElement().querySelector("[data-mo]").onclick = () => htOpen(d.k);
+}
+
+/* =====================================================================
+   ĐIỂM BÁO HỎNG – cắm ghim trên bản đồ (chạm bản đồ hoặc dùng GPS) để đánh dấu
+   bóng hỏng / cần kiểm tra lại. Lưu trong diemhong.json trên GitHub.
+   ===================================================================== */
+const PIN_FILE = "diemhong.json", PIN_LS = "nvh-phuxuan-diemhong-v1";
+const PIN_TYPES = {
+  chieusang: ["Bóng hỏng / không sáng", "Cần kiểm tra lại", "Cột, dây, tủ hư hỏng", "Khác"],
+  den:       ["Đèn tín hiệu hỏng", "Cần kiểm tra lại", "Cột, tủ điều khiển hư hỏng", "Khác"],
+};
+let pinsRemote = [], pinsLocal = {};          // pinsLocal: id -> ghim (hoặc {id,_del:true}) chưa đưa lên GitHub
+try { pinsLocal = JSON.parse(localStorage.getItem(PIN_LS) || "{}"); } catch(e) {}
+const pinSaveLocal = () => { try { localStorage.setItem(PIN_LS, JSON.stringify(pinsLocal)); } catch(e) {} };
+function allPins(){
+  const m = new Map(pinsRemote.map(p => [p.id, p]));
+  Object.values(pinsLocal).forEach(p => p._del ? m.delete(p.id) : m.set(p.id, p));
+  return [...m.values()].sort((a,b) => (b.ngayTao||"").localeCompare(a.ngayTao||""));
+}
+const pinOpen = p => p.trangThai !== "Đã sửa";
+const pinColor = p => !pinOpen(p) ? "#16a34a" : /kiểm tra lại/i.test(p.loai) ? "#eab308" : "#dc2626";
+const pinsOf = key => allPins().filter(p => p.tu === key);
+function pinBadge(key){ const n = pinsOf(key).filter(pinOpen).length; return n ? `<span class="pinb" title="${n} điểm báo hỏng đang mở">⚠ ${n}</span>` : ""; }
+const today = () => { const d = new Date(); return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`; };
+
+async function pinLoad(){
+  try {
+    let r = null;
+    if (ghOn()) { const f = await gh(PIN_FILE); if (f) r = JSON.parse(utf8b64(f.content)); }
+    else if (location.protocol.startsWith("http")) { const res = await fetch(PIN_FILE + "?v=" + Date.now(), {cache:"no-store"}); if (res.ok) r = await res.json(); }
+    if (Array.isArray(r)) pinsRemote = r;
+  } catch(e) {}
+}
+/* Đưa thay đổi ghim lên GitHub: đọc bản mới nhất rồi gộp theo id */
+async function pinPush(msg){
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const f = await gh(PIN_FILE);
+    let list = []; if (f) { try { list = JSON.parse(utf8b64(f.content)); } catch(e) {} }
+    const m = new Map(list.map(p => [p.id, p]));
+    Object.values(pinsLocal).forEach(p => p._del ? m.delete(p.id) : m.set(p.id, p));
+    const out = [...m.values()];
+    try { await ghPut(PIN_FILE, b64utf8(JSON.stringify(out, null, 1)), msg, f && f.sha); pinsRemote = out; pinsLocal = {}; pinSaveLocal(); return; }
+    catch(e) { if (attempt === 2 || !(e.status === 409 || e.status === 422)) throw e; }
+  }
+}
+async function pinCommit(p, msg){
+  pinsLocal[p.id] = p; pinSaveLocal();
+  if (ghOn()) { try { toast("Đang lưu lên GitHub…", false, 0); await pinPush(msg); toast("Đã lưu điểm báo hỏng lên GitHub."); } catch(e) { toast("Chưa lưu được lên GitHub (đã giữ trên máy): " + e.message, true, 6000); } }
+  else toast("Đã lưu trên máy này. Bật chế độ quản trị để đưa lên GitHub cho mọi người cùng thấy.", false, 5000);
+  htRenderBanner(); pinRefresh();
+}
+
+/* ----- lớp ghim trên bản đồ nhỏ ----- */
+let PINL = null, pinMode = false, pinShowFixed = false, pinCat = null;
+/* khoảng cách (m) từ một điểm tới cả tuyến (tính tới từng đoạn thẳng, không chỉ đỉnh) */
+function distToWay(ll, w){
+  const Z = 18, P = CATMAP.project(ll, Z), mpp = 40075016.686 * Math.cos(ll[0] * Math.PI / 180) / (256 * Math.pow(2, Z));
+  let best = 1e12;
+  for (let i = 0; i < w.c.length - 1; i++) { const d = L.LineUtil.pointToSegmentDistance(P, CATMAP.project(w.c[i], Z), CATMAP.project(w.c[i+1], Z)); if (d < best) best = d; }
+  if (w.c.length === 1) best = P.distanceTo(CATMAP.project(w.c[0], Z));
+  return best * mpp;
+}
+function nearestStreet(ll){
+  let best = null, bd = 1e9;
+  GEO.ways.forEach(w => { if (!w.c.some(p => Math.abs(p[0]-ll[0]) < .01 && Math.abs(p[1]-ll[1]) < .01)) return; const d = distToWay(ll, w); if (d < bd) { bd = d; best = w; } });
+  return best && bd < 60 ? best.n.replace(/^Đường\s+/,"") : "";
+}
+function nearestItems(c, ll){
+  if (c.id === "den") return c.items.map(htRec).filter(d => d.ll).map(d => ({d, m:CATMAP.distance(ll, d.ll)})).sort((a,b) => a.m - b.m).slice(0, 4);
+  const T = window.CS_T || [];
+  return T.map(t => { let m = 1e9; t.keys.forEach(k => (geoIndex().get(k)||[]).forEach(w => { const d = distToWay(ll, w); if (d < m) m = d; })); const c = t.ll ? CATMAP.distance(ll, t.ll) : 1e9; if (m === 1e9 && t.ll) m = c + 300; return {d:t.d, m, c}; })
+    .filter(x => x.m < 1e9).sort((a,b) => (Math.round(a.m/25) - Math.round(b.m/25)) || (a.c - b.c)).slice(0, 4);
+}
+function pinLayer(c){
+  pinCat = c;
+  if (PINL) PINL.remove();
+  PINL = L.layerGroup().addTo(CATMAP);
+  allPins().filter(p => p.cat === c.id && (pinShowFixed || pinOpen(p))).forEach(p => {
+    const m = L.marker(p.ll, { zIndexOffset:2000, icon:L.divIcon({ className:"pinmk", html:`<span style="--c:${pinColor(p)}"><b>${pinOpen(p) ? "!" : "✓"}</b></span>`, iconSize:[28,36], iconAnchor:[14,34] }) }).addTo(PINL);
+    m.bindTooltip(`${esc(p.loai)}${p.duong ? " · " + esc(p.duong) : ""}`, { direction:"top", offset:[0,-30] });
+    m.on("click", () => pinView(c, p));
+  });
+  CATMAP.off("click", pinMapClick); CATMAP.on("click", pinMapClick);
+  pinList(c);
+}
+function pinMapClick(e){ if (!pinMode) return; pinModeSet(false); pinForm(pinCat, null, [e.latlng.lat, e.latlng.lng]); }
+function pinModeSet(on){
+  pinMode = on;
+  const box = $("#catMap"); if (box) box.classList.toggle("placing", on);
+  const b = $("#pinAdd"); if (b) b.classList.toggle("on", on);
+  const t = $("#pinTip"); if (t) t.hidden = !on;
+}
+function pinRefresh(){ if (CATMAP && pinCat) pinLayer(pinCat); if (hs.cat === pinCat?.id && $("#htbody")) { htTable(pinCat); } if (hs.sel) htOpen(hs.sel); const n = $("#pinCount"); if (n && pinCat) n.textContent = `${allPins().filter(p => p.cat === pinCat.id && pinOpen(p)).length} điểm đang mở`; }
+
+function pinForm(c, p, ll){
+  const isNew = !p; ll = ll || p.ll;
+  p = p || { id:"p" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), cat:c.id, ll:[+ll[0].toFixed(6), +ll[1].toFixed(6)], loai:PIN_TYPES[c.id][0], trangThai:"Đang mở", soBong:"", ghiChu:"", anh:[], ngayTao:today() };
+  const near = nearestItems(c, ll), street = nearestStreet(ll);
+  const pick = p.tu || (near[0] && near[0].m < 400 ? near[0].d.k : "");
+  const html = `<form class="pinf" autocomplete="off">
+    <b>${isNew ? "Đánh dấu điểm hỏng" : "Sửa điểm báo hỏng"}</b>
+    <small>${street ? `Gần tuyến <b>${esc(street)}</b> · ` : ""}${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}</small>
+    <label>Loại</label>
+    <div class="pf-types">${PIN_TYPES[c.id].map(t => `<button type="button" data-t="${esc(t)}" class="${t===p.loai?"on":""}">${esc(t)}</button>`).join("")}</div>
+    <label>${c.id === "den" ? "Cụm đèn" : "Thuộc tủ"}</label>
+    <select name="tu"><option value="">Không rõ</option>${near.map(x => `<option value="${x.d.k}" ${x.d.k===pick?"selected":""}>${esc(c.title(x.d))} · cách ${x.m < 1000 ? Math.round(x.m) + " m" : (x.m/1000).toFixed(1) + " km"}</option>`).join("")}${p.tu && !near.some(x => x.d.k === p.tu) ? `<option value="${p.tu}" selected>${esc(c.title(findItem(p.tu)))}</option>` : ""}</select>
+    ${c.id === "chieusang" ? `<label>Số bóng hỏng</label><input name="soBong" type="number" min="0" inputmode="numeric" value="${esc(p.soBong)}" placeholder="vd: 2">` : ""}
+    <label>Ghi chú</label><textarea name="ghiChu" rows="2" placeholder="Vị trí cụ thể, số cột, mô tả hư hỏng…">${esc(p.ghiChu)}</textarea>
+    <label>Ảnh ${ghOn() ? "" : "<em>(cần chế độ quản trị)</em>"}</label><input name="anh" type="file" accept="image/*" capture="environment" multiple ${ghOn() ? "" : "disabled"}>
+    <div class="pf-btn"><button type="submit" class="pf-save">Lưu</button><button type="button" class="pf-cancel">Hủy</button></div>
+  </form>`;
+  const pop = L.popup({ className:"mpopw", maxWidth:300, minWidth:270, closeOnClick:false, autoPanPadding:[20,60] }).setLatLng(ll).setContent(html).openOn(CATMAP);
+  const f = pop.getElement().querySelector("form");
+  let loai = p.loai;
+  f.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { loai = b.dataset.t; f.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", x === b)); });
+  f.querySelector(".pf-cancel").onclick = () => CATMAP.closePopup();
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const q = { ...p, loai, tu:f.tu.value, duong:street || p.duong || "", soBong:f.soBong ? f.soBong.value : "", ghiChu:f.ghiChu.value.trim(), ngaySua:today() };
+    const files = f.anh && f.anh.files ? [...f.anh.files] : [];
+    f.querySelector(".pf-save").disabled = true;
+    if (files.length && ghOn()) {
+      try {
+        for (let i = 0; i < files.length; i++) {
+          toast(`Đang tải ảnh ${i+1}/${files.length}…`, false, 0);
+          const url = await compress(files[i]);
+          const path = `${(ghCfg.dir||"images").replace(/^\/|\/$/g,"")}/diem-hong/${q.id}-${Date.now()}.jpg`;
+          await ghPut(path, url.split(",")[1], `Ảnh điểm báo hỏng ${q.duong || ""}`);
+          previews[path] = url; q.anh = [...(q.anh||[]), path];
+        }
+      } catch(err) { toast("Không tải được ảnh: " + err.message, true, 6000); }
+    }
+    CATMAP.closePopup();
+    await pinCommit(q, `${isNew ? "Thêm" : "Cập nhật"} điểm báo hỏng: ${q.loai}${q.duong ? " – " + q.duong : ""}`);
+  };
+}
+function pinView(c, p){
+  const it = p.tu ? findItem(p.tu) : null;
+  const pop = L.popup({ className:"mpopw", maxWidth:300 }).setLatLng(p.ll).setContent(`<div class="mpop">
+    <b>${esc(p.loai)}</b>
+    <span class="mst" style="--c:${pinColor(p)}">${pinOpen(p) ? "Đang mở" : "Đã sửa" + (p.ngayXong ? " ngày " + esc(p.ngayXong) : "")}</span>
+    <small>${p.duong ? `Tuyến <b>${esc(p.duong)}</b><br>` : ""}${it ? `${c.id === "den" ? "Cụm" : "Tủ"}: ${esc(c.title(it))}<br>` : ""}${p.soBong ? `Số bóng hỏng: <b>${esc(p.soBong)}</b><br>` : ""}${p.ghiChu ? esc(p.ghiChu) + "<br>" : ""}<span style="color:#94a3b8">Báo ngày ${esc(p.ngayTao||"")}</span></small>
+    ${(p.anh||[]).length ? `<div class="pinimgs">${p.anh.map(u => `<img src="${esc(imgSrc(u))}" alt="">`).join("")}</div>` : ""}
+    <div class="mbtn">
+      <button data-a="done">${pinOpen(p) ? "✓ Đã sửa xong" : "↺ Mở lại"}</button>
+      <button data-a="edit">Sửa</button>
+      ${it ? `<button data-a="item">Mở ${c.id === "den" ? "cụm" : "tủ"}</button>` : ""}
+      <button data-a="del" class="pf-del">Xóa</button>
+    </div></div>`).openOn(CATMAP);
+  const el = pop.getElement();
+  el.querySelectorAll(".pinimgs img").forEach(img => img.onclick = () => { $("#lbImg").src = img.src; $("#lightbox").classList.add("on"); });
+  el.querySelector("[data-a=done]").onclick = () => { CATMAP.closePopup(); pinCommit({ ...p, trangThai: pinOpen(p) ? "Đã sửa" : "Đang mở", ngayXong: pinOpen(p) ? today() : "" }, `${pinOpen(p) ? "Đã sửa" : "Mở lại"} điểm báo hỏng${p.duong ? " – " + p.duong : ""}`); };
+  el.querySelector("[data-a=edit]").onclick = () => pinForm(c, p);
+  const bi = el.querySelector("[data-a=item]"); if (bi) bi.onclick = () => htOpen(p.tu);
+  el.querySelector("[data-a=del]").onclick = () => { if (!confirm("Xóa điểm báo hỏng này?")) return; CATMAP.closePopup(); pinsLocal[p.id] = {id:p.id, _del:true}; pinSaveLocal();
+    (ghOn() ? pinPush(`Xóa điểm báo hỏng${p.duong ? " – " + p.duong : ""}`).then(() => toast("Đã xóa.")).catch(e => toast("Chưa xóa được trên GitHub: " + e.message, true, 6000)) : Promise.resolve()).then(() => { htRenderBanner(); pinRefresh(); }); };
+}
+function pinList(c){
+  const box = $("#pinList"); if (!box) return;
+  const ps = allPins().filter(p => p.cat === c.id), open = ps.filter(pinOpen), done = ps.filter(p => !pinOpen(p));
+  const row = p => `<button class="pinrow" data-id="${p.id}"><i style="background:${pinColor(p)}">${pinOpen(p) ? "!" : "✓"}</i>
+      <span><b>${esc(p.loai)}${p.soBong ? ` · ${esc(p.soBong)} bóng` : ""}</b><small>${esc(p.duong || "Không rõ tuyến")}${p.tu ? " · " + esc(c.title(findItem(p.tu) || {ten:"", tt:""})) : ""}${p.ghiChu ? " · " + esc(p.ghiChu) : ""}</small></span>
+      <em>${esc(pinOpen(p) ? p.ngayTao || "" : "Sửa " + (p.ngayXong || ""))}</em></button>`;
+  box.innerHTML = !ps.length ? "" : `<div class="pinlh">Điểm báo hỏng đang mở <span>${open.length}</span></div>${open.map(row).join("") || `<div class="hint">Không có điểm nào đang mở.</div>`}
+    ${done.length ? `<details class="pindone"><summary>Đã sửa (${done.length})</summary>${done.map(row).join("")}</details>` : ""}`;
+  box.querySelectorAll(".pinrow").forEach(b => b.onclick = () => { const p = ps.find(x => x.id === b.dataset.id); if (!p) return;
+    if (!pinOpen(p) && !pinShowFixed) { pinShowFixed = true; const cb = $("#pinShowFixed"); if (cb) cb.checked = true; pinLayer(c); }
+    CATMAP.flyTo(p.ll, 18, {duration:.5}); setTimeout(() => pinView(c, p), 550); $("#catMap").scrollIntoView({behavior:"smooth", block:"center"}); });
+}
+function pinBar(c){
+  const n = allPins().filter(p => p.cat === c.id && pinOpen(p)).length;
+  return `<div class="pinbar">
+    <button type="button" class="btn primary" id="pinAdd">⚠ Đánh dấu điểm hỏng</button>
+    <button type="button" class="btn" id="pinGps">${icon("target")}Tại vị trí của tôi</button>
+    <label class="lk-tog"><input type="checkbox" id="pinShowFixed" ${pinShowFixed?"checked":""}><span></span>Hiện điểm đã sửa</label>
+    <span class="pincount" id="pinCount">${n} điểm đang mở</span>
+  </div>
+  <div class="pintip" id="pinTip" hidden>Chạm vào bản đồ tại vị trí ${c.id === "den" ? "đèn" : "bóng đèn"} hỏng · <a href="#" id="pinCancel">Hủy</a></div>`;
+}
+function pinBarWire(c){
+  const a = $("#pinAdd"); if (!a) return;
+  a.onclick = () => { pinModeSet(!pinMode); if (pinMode && CATMAP) CATMAP.closePopup(); };
+  $("#pinCancel").onclick = e => { e.preventDefault(); pinModeSet(false); };
+  $("#pinShowFixed").onchange = e => { pinShowFixed = e.target.checked; if (CATMAP) pinLayer(c); };
+  $("#pinGps").onclick = () => {
+    if (!navigator.geolocation) { toast("Thiết bị không hỗ trợ định vị.", true); return; }
+    toast("Đang lấy vị trí…", false, 0);
+    navigator.geolocation.getCurrentPosition(pos => {
+      const ll = [pos.coords.latitude, pos.coords.longitude]; toast(`Đã lấy vị trí (sai số ~${Math.round(pos.coords.accuracy)} m). Kéo bản đồ nếu cần rồi lưu.`, false, 4000);
+      CATMAP.setView(ll, 18); L.circle(ll, { radius:pos.coords.accuracy, color:"#2563eb", weight:1, fillOpacity:.08 }).addTo(PINL);
+      pinForm(c, null, ll);
+    }, err => toast(err.code === 1 ? "Chưa cho phép truy cập vị trí. Bật quyền vị trí cho trình duyệt rồi thử lại." : "Không lấy được vị trí: " + err.message, true, 6000), { enableHighAccuracy:true, timeout:15000 });
+  };
 }
 
 /* ---------- Điều hướng ---------- */
