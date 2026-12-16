@@ -351,7 +351,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 32px;color:var(--faint);fon
 .cm-leg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .cm-leg i{width:10px;height:10px;border-radius:50%;margin-left:8px}
 .catmapbox{position:relative;height:420px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#e9edf3;z-index:0}
-.catmapbox .leaflet-tile-pane{filter:grayscale(1) brightness(1.1) contrast(.8)}
+.catmapbox .leaflet-tile-pane{filter:grayscale(1) brightness(1.12) contrast(.72)}
+.catmapbox .leaflet-marker-pane .slab{z-index:200!important}
 .cmk span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);transition:transform .15s}
 .cmk.hot span{transform:scale(1.35)}
 .cmk.sm span{width:24px;height:24px;font-size:11px;border-width:2px}
@@ -3415,6 +3416,7 @@ function catMapRender(c){
     });
     const fit = () => { CATMAP.invalidateSize(); CATMAP.fitBounds(L.latLngBounds(A.map(d => d.ll)), { padding:[30,30], maxZoom:16 }); };
     fit(); setTimeout(fit, 120);
+    catLabels(CATMAP, 16);
     // rê chuột trên bảng → làm nổi điểm tương ứng
     document.querySelectorAll("#htbody tr[data-k]").forEach(tr => {
       const i = A.findIndex(d => d.k === tr.dataset.k); if (i < 0) return;
@@ -3422,6 +3424,25 @@ function catMapRender(c){
       tr.onmouseleave = () => mk[i].getElement()?.classList.remove("hot");
     });
   }).catch(err => { console.error(err); const box = $("#catMap"); if (box && !window.L) box.innerHTML = `<div class="map-loading">${icon("alert")}Không tải được bản đồ – kiểm tra kết nối mạng.</div>`; });
+}
+
+/* Tên đường nổi trên cùng cho bản đồ nhỏ (không bị nét màu che) */
+function catLabels(map, minZoom=16){
+  const labs = [], placed = [], z0 = map.getZoom();
+  GEO.ways.forEach(w => {
+    if (w.c.length < 2) return;
+    let tot = 0, best = 0, bi = 0;
+    for (let i = 0; i < w.c.length - 1; i++) { const d = map.distance(w.c[i], w.c[i+1]); tot += d; if (d > best) { best = d; bi = i; } }
+    if (tot < 120 || best < 45) return;
+    const a = w.c[bi], b = w.c[bi+1], mid = L.latLng((a[0]+b[0])/2, (a[1]+b[1])/2), name = w.n.replace(/^Đường\s+/,"");
+    if (placed.some(([n, p]) => n === name && map.distance(p, mid) < 380)) return;
+    placed.push([name, mid]);
+    const pa = map.project(a, z0), pb = map.project(b, z0);
+    let ang = Math.atan2(pb.y - pa.y, pb.x - pa.x) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+    labs.push(L.marker(mid, { interactive:false, keyboard:false, icon:L.divIcon({ className:"slab", html:`<span style="transform:translate(-50%,-50%) rotate(${ang.toFixed(1)}deg)">${esc(name)}</span>`, iconSize:[0,0] }) }));
+  });
+  const vis = () => { const on = map.getZoom() >= minZoom; labs.forEach(m => on ? (map.hasLayer(m) || m.addTo(map)) : (map.hasLayer(m) && m.remove())); };
+  map.on("zoomend", vis); vis();
 }
 
 /* Bản đồ chiếu sáng: vẽ tuyến của từng tủ, đặt điểm tủ ở trọng tâm các tuyến */
@@ -3452,7 +3473,7 @@ function csMap(c, box){
   const lines = new Map();  // tt -> polylines
   T.forEach(t => {
     const col = stColor(t.d), ls = [];
-    t.keys.forEach(k => idx.get(k).forEach(w => { const pl = L.polyline(w.c, { color:col, weight:4, opacity:.6, lineCap:"round" }).addTo(CATMAP); pl.on("click", e => { L.DomEvent.stopPropagation(e); csPop(c, t, e.latlng); }); ls.push(pl); }));
+    t.keys.forEach(k => idx.get(k).forEach(w => { const pl = L.polyline(w.c, { color:col, weight:3.5, opacity:.5, lineCap:"round" }).addTo(CATMAP); pl.on("click", e => { L.DomEvent.stopPropagation(e); csPop(c, t, e.latlng); }); ls.push(pl); }));
     lines.set(t.d.k, ls);
   });
   const mk = new Map();
@@ -3465,12 +3486,13 @@ function csMap(c, box){
     mk.set(t.d.k, m);
   });
   function csHot(k, on){
-    (lines.get(k)||[]).forEach(pl => { pl.setStyle({ weight:on?8:4, opacity:on?.95:.6 }); if (on) pl.bringToFront(); });
+    (lines.get(k)||[]).forEach(pl => { pl.setStyle({ weight:on?7:3.5, opacity:on?.9:.5 }); if (on) pl.bringToFront(); });
     const el = mk.get(k)?.getElement(); if (el) el.classList.toggle("hot", on);
   }
   const located = T.filter(t => t.ll);
   const fit = () => { CATMAP.invalidateSize(); if (located.length) CATMAP.fitBounds(L.latLngBounds(located.map(t => t.ll)), { padding:[30,30], maxZoom:16 }); };
   fit(); setTimeout(fit, 120);
+  catLabels(CATMAP, 16);
   const nm = $("#cmNote"); if (nm) nm.innerHTML = `${located.length}/${A.length} tủ xác định được vị trí trên bản đồ${T.some(t=>t.approx)?" (viền nét đứt: vị trí ước theo tuyến chính của kiệt)":""}. ${A.length - located.length ? `Chưa có vị trí: ${T.filter(t=>!t.ll).map(t=>"tủ "+t.d.tt).join(", ")} – tuyến chỉ là kiệt / mốc không có trên OpenStreetMap.` : ""}`;
   document.querySelectorAll("#htbody tr[data-k]").forEach(tr => {
     tr.onmouseenter = () => csHot(tr.dataset.k, true);
