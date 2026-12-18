@@ -172,7 +172,11 @@
   "ghiChu": ""
  },
  "den-10": {
-  "anh": [],
+  "anh": [
+   "images/ha-tang/den-10-nga-ba-tu-nguyen-trai-thai-phien-1797609560555.jpg",
+   "images/ha-tang/den-10-nga-ba-tu-nguyen-trai-thai-phien-1797609564311.jpg",
+   "images/ha-tang/den-10-nga-ba-tu-nguyen-trai-thai-phien-1797609567781.jpg"
+  ],
   "tinhTrang": "Tốt",
   "ngayKiemTra": "18/12/2026",
   "ghiChu": ""
